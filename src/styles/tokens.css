@@ -1,0 +1,111 @@
+:root {
+  /* ===== Color Palette — Xianxia Celestial Realm ===== */
+  --color-celestial-blue: #4e91e8;
+  --color-celestial-blue-light: #89bfff;
+  --color-celestial-blue-deep: #22447a;
+
+  --color-mist-white: #f4f7fd;
+  --color-mist-silver: #d6e0f2;
+  --color-mist-muted: #98abc9;
+
+  --color-jade: #38a88b;
+  --color-jade-light: #64dab8;
+  --color-jade-deep: #1b5c4d;
+
+  --color-lavender: #a68ff2;
+  --color-lavender-soft: #d5c8fb;
+
+  --color-gold: #e6c268;
+  --color-gold-bright: #faeaad;
+  --color-gold-mid: #c79a3d;
+  --color-gold-deep: #7f591c;
+
+  --color-navy-950: #070d1c;
+  --color-navy-900: #0d162c;
+  --color-navy-800: #152342;
+  --color-navy-700: #1f335c;
+
+  --color-bronze-900: #1f1712;
+  --color-bronze-800: #35271d;
+  --color-bronze-700: #553e2b;
+  --color-bronze-600: #7a5a3d;
+
+  --color-blossom: #f3a4c3;
+  --color-blossom-deep: #d96f99;
+
+  --color-crimson: #d9535e;
+  --color-crimson-deep: #8c2630;
+
+  /* Semantic Surfaces */
+  --surface-panel: linear-gradient(160deg, rgba(16, 27, 52, 0.88), rgba(10, 17, 35, 0.94));
+  --surface-panel-elevated: linear-gradient(165deg, rgba(22, 36, 68, 0.92), rgba(12, 20, 40, 0.96));
+  --surface-glass: rgba(12, 21, 42, 0.72);
+  --surface-bronze: linear-gradient(160deg, rgba(53, 39, 29, 0.94), rgba(26, 19, 14, 0.96));
+
+  /* ===== Typography ===== */
+  --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.35rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.35rem;
+  --text-hero: clamp(2.1rem, 4.5vw, 3.6rem);
+
+  /* ===== Spacing ===== */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* ===== Radii & Borders ===== */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --border-gold-subtle: 1px solid rgba(230, 194, 104, 0.28);
+  --border-gold-strong: 1px solid rgba(230, 194, 104, 0.62);
+  --border-jade-subtle: 1px solid rgba(99, 218, 184, 0.35);
+
+  /* ===== Shadows & Glows ===== */
+  --shadow-sm: 0 4px 12px rgba(4, 8, 20, 0.35);
+  --shadow-md: 0 10px 28px rgba(4, 8, 20, 0.52);
+  --shadow-lg: 0 20px 50px rgba(3, 6, 16, 0.72);
+  --shadow-inset-gold: inset 0 1px 0 rgba(250, 234, 173, 0.28), inset 0 -1px 0 rgba(127, 89, 28, 0.4);
+
+  --glow-gold: 0 0 18px rgba(230, 194, 104, 0.38), 0 0 38px rgba(230, 194, 104, 0.16);
+  --glow-jade: 0 0 16px rgba(56, 168, 139, 0.42), 0 0 32px rgba(56, 168, 139, 0.18);
+  --glow-celestial: 0 0 20px rgba(137, 191, 255, 0.35), 0 0 44px rgba(166, 143, 242, 0.2);
+
+  /* ===== Animation Durations & Easings ===== */
+  --duration-fast: 150ms;
+  --duration-normal: 260ms;
+  --duration-slow: 450ms;
+  --duration-ambient: 18s;
+  --ease-celestial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ===== Z-Index Layers ===== */
+  --z-bg: 0;
+  --z-atmosphere: 10;
+  --z-content: 20;
+  --z-board: 30;
+  --z-hud: 40;
+  --z-nav: 50;
+  --z-modal: 80;
+  --z-toast: 90;
+  --z-tooltip: 100;
+  --z-loading: 120;
+}
