@@ -10,10 +10,10 @@ A Chinese Xianxia fantasy Go game built with **React**, **TypeScript**, **Vite**
 - **Pure TypeScript Go Engine (`src/engine/`)**: Completely decoupled from React. Enforces orthogonal group connectivity (non-diagonal), shared liberties, multi-group captures, suicide prevention, Simple Ko & Positional Superko, pass/double-pass scoring review, dead-stone group toggling, resignation, and deterministic undo.
 - **Chinese Area & Japanese Territory Scoring**: Configurable Komi, flood-fill territory visualization, dead-stone removal, and detailed score verdict breakdown.
 - **Game Modes**:
-  - **Play Against AI**: 5 heuristic difficulty tiers (Beginner → Expert) with capture, atari escape, eye preservation, shape/influence heuristics, and 1-ply tactical lookahead.
-  - **Play with Friend**: Local two-player pass-and-play.
+  - **Play Against AI**: 5 distinct offline difficulty tiers (Beginner → Expert) featuring tactical capture & atari reading, ladder & ladder-breaker analysis, snapback detection, double-atari, connection/cutting shape heuristics, secured-territory discipline, and selective alpha-beta lookahead with pruning.
+  - **Play with Friend**: Local two-player pass-and-play (kept independent of single-player profile statistics).
   - **Practice Mode**: Free stone setup/removal, live group liberty inspection, and capture exploration.
-  - **Replay Records**: Move-by-move playback of saved matches and curated classical Go study records.
+  - **Replay Records**: Move-by-move playback of saved matches and curated classical Go study records, with schema-validated LocalStorage persistence.
   - **Online Match Architecture**: Typed WebSocket/REST integration contract (`src/services/onlineService.ts`) documenting required server-side infrastructure without simulating fake online players.
 - **Web Audio Synthesizer (`src/services/audio.ts`)**: Procedural stone placement clacks, capture chimes, UI clicks, victory/defeat fanfares, and optional pentatonic ambient guzheng melody.
 
