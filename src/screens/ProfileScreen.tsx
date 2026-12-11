@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, Save, Sparkles } from 'lucide-react';
+import { ArrowLeft, Award, Flame, Save, Sparkles, Swords, Trophy } from 'lucide-react';
 import {
   GoldBadge,
   OrnatePanel,
@@ -40,39 +40,31 @@ export function ProfileScreen() {
   return (
     <div className="xx-app-shell">
       <div className="xx-subscreen">
-        <div className="xx-subscreen-header">
-          <SecondaryButton icon={<ArrowLeft size={16} />} onClick={() => setScreen('menu')}>
+        <header className="xx-subscreen-header">
+          <SecondaryButton size="sm" icon={<ArrowLeft size={15} />} onClick={() => setScreen('menu')}>
             Return to Pavilion
           </SecondaryButton>
-          <h1 className="xx-subscreen-title">Cultivator Profile</h1>
+          <div className="xx-subscreen-heading">
+            <span className="xx-subscreen-kicker">Cultivation Record</span>
+            <h1 className="xx-subscreen-title">Cultivator Profile</h1>
+          </div>
           <GoldBadge tone="gold" icon={<Sparkles size={13} />}>
-            {profile.spiritStones.toLocaleString()} Spirit Stones
+            <span className="tabular-nums">{profile.spiritStones.toLocaleString()} Spirit Stones</span>
           </GoldBadge>
-        </div>
+        </header>
 
-        <OrnatePanel elevated>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem', alignItems: 'center' }}>
+        {/* Identity Crest Card */}
+        <OrnatePanel variant="elevated">
+          <div className="xx-profile-hero">
             <PlayerAvatar name={nickname} emblem={emblem} size="lg" active accent="gold" />
-            <div style={{ flex: 1, minWidth: 220 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
-                <h2 className="font-display" style={{ fontSize: '1.5rem', color: 'var(--color-gold-bright)' }}>
-                  {profile.nickname}
-                </h2>
+            <div className="xx-profile-hero-meta">
+              <div className="xx-profile-hero-title-row">
+                <h2 className="font-display xx-profile-hero-name">{profile.nickname}</h2>
                 <GoldBadge tone="jade">Lv.{profile.level}</GoldBadge>
               </div>
-              <p style={{ color: 'var(--color-gold)', marginTop: 4, fontSize: '0.92rem' }}>
-                {profile.cultivationRank}
-              </p>
-              <div style={{ marginTop: 12 }}>
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    fontSize: '0.78rem',
-                    color: 'var(--color-mist-silver)',
-                    marginBottom: 5,
-                  }}
-                >
+              <p className="xx-profile-hero-rank">{profile.cultivationRank}</p>
+              <div className="xx-xp-block">
+                <div className="xx-xp-header tabular-nums">
                   <span>Realm Enlightenment (XP)</span>
                   <span>
                     {profile.xp} / {profile.xpToNext} ({xpPct}%)
@@ -86,32 +78,35 @@ export function ProfileScreen() {
           </div>
         </OrnatePanel>
 
+        {/* Match Statistics */}
         <div className="xx-stats-grid">
           <div className="xx-stat-card">
-            <div className="xx-stat-val">{profile.gamesPlayed}</div>
-            <div className="xx-stat-label">Matches Played</div>
+            <Swords size={18} className="xx-stat-icon" />
+            <div className="xx-stat-val tabular-nums">{profile.gamesPlayed}</div>
+            <div className="xx-stat-label">AI Matches Played</div>
           </div>
           <div className="xx-stat-card">
-            <div className="xx-stat-val">{profile.wins}</div>
+            <Trophy size={18} className="xx-stat-icon" />
+            <div className="xx-stat-val tabular-nums">{profile.wins}</div>
             <div className="xx-stat-label">Victories</div>
           </div>
           <div className="xx-stat-card">
-            <div className="xx-stat-val">{winRate}%</div>
+            <Award size={18} className="xx-stat-icon" />
+            <div className="xx-stat-val tabular-nums">{winRate}%</div>
             <div className="xx-stat-label">Win Rate</div>
           </div>
           <div className="xx-stat-card">
-            <div className="xx-stat-val">{profile.winStreak}</div>
+            <Flame size={18} className="xx-stat-icon" />
+            <div className="xx-stat-val tabular-nums">{profile.winStreak}</div>
             <div className="xx-stat-label">Current Streak</div>
           </div>
         </div>
 
-        <OrnatePanel title="Inscribe Cultivator Identity">
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <div>
-              <label
-                htmlFor="cultivator-name"
-                style={{ display: 'block', fontSize: '0.85rem', marginBottom: 6, color: 'var(--color-gold)' }}
-              >
+        {/* Identity Inscription Panel */}
+        <OrnatePanel title="Inscribe Cultivator Identity" variant="parchment">
+          <div className="xx-form-stack">
+            <div className="xx-form-field">
+              <label htmlFor="cultivator-name" className="xx-form-label">
                 Daoist Nickname
               </label>
               <input
@@ -124,28 +119,26 @@ export function ProfileScreen() {
               />
             </div>
 
-            <div>
-              <span
-                style={{ display: 'block', fontSize: '0.85rem', marginBottom: 8, color: 'var(--color-gold)' }}
-              >
-                Seal Emblem
-              </span>
-              <div className="xx-chip-group">
+            <div className="xx-form-field">
+              <span className="xx-form-label">Seal Emblem</span>
+              <div className="xx-emblem-grid">
                 {EMBLEM_CHOICES.map((glyph) => (
-                  <SecondaryButton
+                  <button
                     key={glyph}
-                    size="sm"
-                    className={emblem === glyph ? 'xx-chip-active' : ''}
+                    type="button"
+                    aria-label={`Select emblem ${glyph}`}
+                    aria-pressed={emblem === glyph}
+                    className={`xx-emblem-tile ${emblem === glyph ? 'xx-emblem-tile--active' : ''}`}
                     onClick={() => setEmblem(glyph)}
                   >
                     {glyph}
-                  </SecondaryButton>
+                  </button>
                 ))}
               </div>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-              <PrimaryButton icon={<Save size={16} />} onClick={handleSave}>
+            <div className="xx-form-actions">
+              <PrimaryButton icon={<Save size={15} />} onClick={handleSave}>
                 Save Profile
               </PrimaryButton>
             </div>

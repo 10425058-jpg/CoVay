@@ -48,16 +48,17 @@ export function GameResultModal({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title="Celestial Match Verdict"
+      title="Imperial Match Verdict"
       footer={
         <>
           <SecondaryButton onClick={onReturnMenu}>Main Menu</SecondaryButton>
           <SecondaryButton
+            tone="jade"
             icon={<Save size={15} />}
             disabled={savedToReplays}
             onClick={onSaveReplay}
           >
-            {savedToReplays ? 'Saved to Replays' : 'Save Replay'}
+            {savedToReplays ? 'Saved to Archive' : 'Save Replay'}
           </SecondaryButton>
           <PrimaryButton icon={<RotateCcw size={15} />} onClick={onPlayAgain}>
             Play Again
@@ -65,32 +66,20 @@ export function GameResultModal({
         </>
       }
     >
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
-        <div
-          style={{
-            textAlign: 'center',
-            padding: '1rem',
-            borderRadius: 'var(--radius-lg)',
-            background: 'linear-gradient(145deg, rgba(230,194,104,0.16), rgba(16,27,52,0.85))',
-            border: '1px solid rgba(230,194,104,0.45)',
-          }}
-        >
-          <Crown size={30} color="#faeaad" style={{ marginBottom: 6 }} />
-          <h3 className="font-display" style={{ fontSize: '1.45rem', color: 'var(--color-gold-bright)' }}>
-            {winnerLabel}
-          </h3>
-          <p style={{ fontSize: '0.84rem', color: 'var(--color-mist-silver)', marginTop: 4 }}>
-            {resultSubtitle}
-          </p>
+      <div className="xx-verdict-stack">
+        <div className="xx-verdict-hero">
+          <Crown size={28} color="#e6cc8a" />
+          <h3 className="font-display xx-verdict-title">{winnerLabel}</h3>
+          <p className="xx-verdict-subtitle">{resultSubtitle}</p>
         </div>
 
-        <div className="xx-stats-grid">
+        <div className="xx-verdict-grid">
           <div className="xx-stat-card">
             <GoldBadge tone="gold">Black · {blackName}</GoldBadge>
-            <div className="xx-stat-val" style={{ marginTop: 8 }}>
+            <div className="xx-stat-val tabular-nums" style={{ marginTop: 10 }}>
               {score.blackTotal.toFixed(1)}
             </div>
-            <div className="xx-stat-label">
+            <div className="xx-stat-label tabular-nums">
               Territory: {score.blackTerritory}
               {score.ruleSet === 'chinese'
                 ? ` · Stones: ${score.blackStones}`
@@ -100,10 +89,10 @@ export function GameResultModal({
 
           <div className="xx-stat-card">
             <GoldBadge tone="celestial">White · {whiteName}</GoldBadge>
-            <div className="xx-stat-val" style={{ marginTop: 8 }}>
+            <div className="xx-stat-val tabular-nums" style={{ marginTop: 10 }}>
               {score.whiteTotal.toFixed(1)}
             </div>
-            <div className="xx-stat-label">
+            <div className="xx-stat-label tabular-nums">
               Territory: {score.whiteTerritory}
               {score.ruleSet === 'chinese'
                 ? ` · Stones: ${score.whiteStones}`
@@ -113,18 +102,7 @@ export function GameResultModal({
           </div>
         </div>
 
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            fontSize: '0.8rem',
-            color: 'var(--color-mist-muted)',
-            padding: '0.5rem 0.75rem',
-            borderRadius: 'var(--radius-sm)',
-            background: 'rgba(7,13,28,0.65)',
-          }}
-        >
+        <div className="xx-verdict-footer-meta tabular-nums">
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
             <ScrollText size={14} />
             Total Moves: {gameState.moveHistory.length}

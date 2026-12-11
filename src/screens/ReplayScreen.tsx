@@ -5,6 +5,7 @@ import {
   ChevronRight,
   Pause,
   Play,
+  ScrollText,
   SkipBack,
   SkipForward,
   Trash2,
@@ -88,42 +89,47 @@ export function ReplayScreen() {
 
   return (
     <div className="xx-app-shell">
-      <div className="xx-subscreen-header" style={{ marginBottom: '0.75rem' }}>
-        <SecondaryButton icon={<ArrowLeft size={16} />} onClick={() => setScreen('menu')}>
+      <header className="xx-subscreen-header" style={{ marginBottom: '0.75rem' }}>
+        <SecondaryButton size="sm" icon={<ArrowLeft size={15} />} onClick={() => setScreen('menu')}>
           Return to Pavilion
         </SecondaryButton>
-        <h1 className="xx-subscreen-title">Replay Records Archive</h1>
-        <GoldBadge tone="gold">{records.length} Scrolls</GoldBadge>
-      </div>
+        <div className="xx-subscreen-heading">
+          <span className="xx-subscreen-kicker">Historical Scrolls</span>
+          <h1 className="xx-subscreen-title">Replay Records Archive</h1>
+        </div>
+        <GoldBadge tone="gold" icon={<ScrollText size={13} />}>
+          <span className="tabular-nums">{records.length} Scrolls</span>
+        </GoldBadge>
+      </header>
 
       <div className="xx-game-layout">
         <div className="xx-game-stage">
           {replayState && activeRecord ? (
             <>
-              <div
-                style={{
-                  width: '100%',
-                  maxWidth: 720,
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  flexWrap: 'wrap',
-                  gap: '0.5rem',
-                }}
-              >
-                <div>
-                  <h2 className="font-display" style={{ fontSize: '1.1rem', color: 'var(--color-gold-bright)' }}>
-                    {activeRecord.title}
-                  </h2>
-                  <p style={{ fontSize: '0.8rem', color: 'var(--color-mist-silver)' }}>
-                    Black: {activeRecord.blackPlayer} vs White: {activeRecord.whitePlayer} ·{' '}
-                    {activeRecord.resultSummary}
-                  </p>
+              <OrnatePanel variant="parchment" className="xx-replay-banner" padded={false}>
+                <div className="xx-replay-banner-inner">
+                  <div className="xx-replay-banner-info">
+                    <h2 className="font-display xx-replay-title">{activeRecord.title}</h2>
+                    <div className="xx-replay-players">
+                      <span>
+                        <span className="xx-stone-pip xx-stone-pip--black" aria-hidden="true" />{' '}
+                        {activeRecord.blackPlayer}
+                      </span>
+                      <span className="xx-replay-vs">vs</span>
+                      <span>
+                        <span className="xx-stone-pip xx-stone-pip--white" aria-hidden="true" />{' '}
+                        {activeRecord.whitePlayer}
+                      </span>
+                      <span className="xx-replay-result">· {activeRecord.resultSummary}</span>
+                    </div>
+                  </div>
+                  <GoldBadge tone="jade">
+                    <span className="tabular-nums">
+                      Move {moveIndex} / {activeRecord.moves.length}
+                    </span>
+                  </GoldBadge>
                 </div>
-                <GoldBadge tone="jade">
-                  Move {moveIndex} / {activeRecord.moves.length}
-                </GoldBadge>
-              </div>
+              </OrnatePanel>
 
               <GoBoard
                 board={replayState.board}
@@ -138,9 +144,9 @@ export function ReplayScreen() {
                 stoneTheme={profile.equippedStones}
               />
 
-              <div className="xx-game-controls-bar" style={{ justifyContent: 'center' }}>
+              <div className="xx-game-controls-bar xx-replay-transport">
                 <IconButton
-                  icon={<SkipBack size={18} />}
+                  icon={<SkipBack size={17} />}
                   label="First move"
                   onClick={() => {
                     setAutoPlay(false);
@@ -148,7 +154,7 @@ export function ReplayScreen() {
                   }}
                 />
                 <IconButton
-                  icon={<ChevronLeft size={18} />}
+                  icon={<ChevronLeft size={17} />}
                   label="Previous move"
                   onClick={() => {
                     setAutoPlay(false);
@@ -165,7 +171,7 @@ export function ReplayScreen() {
                   }}
                 />
                 <IconButton
-                  icon={<ChevronRight size={18} />}
+                  icon={<ChevronRight size={17} />}
                   label="Next move"
                   onClick={() => {
                     setAutoPlay(false);
@@ -173,7 +179,7 @@ export function ReplayScreen() {
                   }}
                 />
                 <IconButton
-                  icon={<SkipForward size={18} />}
+                  icon={<SkipForward size={17} />}
                   label="Last move"
                   onClick={() => {
                     setAutoPlay(false);
@@ -183,8 +189,8 @@ export function ReplayScreen() {
               </div>
             </>
           ) : (
-            <OrnatePanel title="No Records Available">
-              <p style={{ color: 'var(--color-mist-silver)' }}>
+            <OrnatePanel title="No Records Available" variant="parchment">
+              <p className="xx-chronicle-empty">
                 Play a match and save it to inspect moves here.
               </p>
             </OrnatePanel>
@@ -192,43 +198,22 @@ export function ReplayScreen() {
         </div>
 
         <aside className="xx-game-sidebar">
-          <OrnatePanel title="Saved & Study Scrolls">
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+          <OrnatePanel title="Saved & Study Scrolls" variant="parchment">
+            <div className="xx-replay-scroll-list">
               {records.map((rec) => {
                 const isSelected = activeRecord?.id === rec.id;
                 return (
                   <div
                     key={rec.id}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '0.5rem',
-                      padding: '0.65rem 0.75rem',
-                      borderRadius: 'var(--radius-md)',
-                      background: isSelected
-                        ? 'rgba(230, 194, 104, 0.18)'
-                        : 'rgba(9, 15, 32, 0.72)',
-                      border: isSelected
-                        ? '1px solid rgba(250, 234, 173, 0.75)'
-                        : '1px solid rgba(230, 194, 104, 0.24)',
-                    }}
+                    className={`xx-replay-item ${isSelected ? 'xx-replay-item--active' : ''}`}
                   >
                     <button
                       type="button"
+                      className="xx-replay-item-btn"
                       onClick={() => selectRecord(rec.id)}
-                      style={{ flex: 1, textAlign: 'left', minWidth: 0 }}
                     >
-                      <div
-                        className="font-display"
-                        style={{
-                          fontSize: '0.84rem',
-                          fontWeight: 700,
-                          color: 'var(--color-gold-bright)',
-                        }}
-                      >
-                        {rec.title}
-                      </div>
-                      <div style={{ fontSize: '0.72rem', color: 'var(--color-mist-muted)', marginTop: 2 }}>
+                      <div className="font-display xx-replay-item-title">{rec.title}</div>
+                      <div className="xx-replay-item-meta tabular-nums">
                         {rec.boardSize}×{rec.boardSize} · {rec.moves.length} moves · {rec.resultSummary}
                       </div>
                     </button>
