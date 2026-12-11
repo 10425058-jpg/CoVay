@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
-import xianxiaRealmBg from '@/assets/backgrounds/xianxia-realm.png';
+import xianxiaPalaceWideBg from '@/assets/backgrounds/xianxia-palace-wide.jpg';
+import xianxiaRealmPortraitBg from '@/assets/backgrounds/xianxia-realm.png';
 import './environment.css';
 
 export interface XianxiaEnvironmentProps {
   reducedMotion?: boolean;
   parallaxEnabled?: boolean;
   atmosphereIntensity?: 'low' | 'normal' | 'rich';
+  scene?: 'menu' | 'game' | 'subscreen';
 }
 
 interface PetalSpec {
@@ -25,38 +27,32 @@ interface QiMoteSpec {
 }
 
 const PETALS: PetalSpec[] = [
-  { id: 1, left: '6%', size: 13, duration: '15s', delay: '0s' },
-  { id: 2, left: '16%', size: 10, duration: '18s', delay: '-4s' },
-  { id: 3, left: '28%', size: 15, duration: '14s', delay: '-9s' },
-  { id: 4, left: '41%', size: 11, duration: '19s', delay: '-2s' },
-  { id: 5, left: '54%', size: 14, duration: '16s', delay: '-7s' },
-  { id: 6, left: '67%', size: 10, duration: '21s', delay: '-11s' },
-  { id: 7, left: '78%', size: 13, duration: '15s', delay: '-5s' },
-  { id: 8, left: '89%', size: 12, duration: '17s', delay: '-13s' },
-  { id: 9, left: '22%', size: 9, duration: '20s', delay: '-14s' },
-  { id: 10, left: '62%', size: 12, duration: '16.5s', delay: '-3.5s' },
+  { id: 1, left: '8%', size: 11, duration: '18s', delay: '0s' },
+  { id: 2, left: '24%', size: 9, duration: '22s', delay: '-6s' },
+  { id: 3, left: '44%', size: 12, duration: '19s', delay: '-11s' },
+  { id: 4, left: '65%', size: 10, duration: '24s', delay: '-4s' },
+  { id: 5, left: '82%', size: 11, duration: '20s', delay: '-14s' },
+  { id: 6, left: '92%', size: 9, duration: '23s', delay: '-8s' },
 ];
 
 const QI_MOTES: QiMoteSpec[] = [
-  { id: 1, left: '10%', size: 4, duration: '12s', delay: '0s' },
-  { id: 2, left: '21%', size: 6, duration: '15s', delay: '-3s' },
-  { id: 3, left: '34%', size: 4, duration: '11s', delay: '-6s' },
-  { id: 4, left: '48%', size: 5, duration: '14s', delay: '-9s' },
-  { id: 5, left: '59%', size: 7, duration: '16s', delay: '-2s' },
-  { id: 6, left: '71%', size: 4, duration: '13s', delay: '-7.5s' },
-  { id: 7, left: '83%', size: 6, duration: '14.5s', delay: '-4s' },
-  { id: 8, left: '92%', size: 5, duration: '12.5s', delay: '-10s' },
-  { id: 9, left: '42%', size: 3, duration: '10.5s', delay: '-1.5s' },
-  { id: 10, left: '66%', size: 5, duration: '15.5s', delay: '-8.5s' },
+  { id: 1, left: '14%', size: 4, duration: '16s', delay: '0s' },
+  { id: 2, left: '31%', size: 5, duration: '19s', delay: '-5s' },
+  { id: 3, left: '49%', size: 4, duration: '17s', delay: '-10s' },
+  { id: 4, left: '68%', size: 5, duration: '21s', delay: '-3s' },
+  { id: 5, left: '84%', size: 4, duration: '18s', delay: '-12s' },
+  { id: 6, left: '58%', size: 3, duration: '15s', delay: '-7s' },
 ];
 
 export function XianxiaEnvironment({
   reducedMotion = false,
   parallaxEnabled = true,
   atmosphereIntensity = 'normal',
+  scene = 'menu',
 }: XianxiaEnvironmentProps) {
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [systemReduced, setSystemReduced] = useState(false);
+  const [isPageHidden, setIsPageHidden] = useState(false);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return;
@@ -67,54 +63,78 @@ export function XianxiaEnvironment({
     return () => mq.removeEventListener('change', handler);
   }, []);
 
+  // Pause subtle environmental animations when tab/window is not visible
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const onVisChange = () => setIsPageHidden(document.hidden);
+    setIsPageHidden(document.hidden);
+    document.addEventListener('visibilitychange', onVisChange);
+    return () => document.removeEventListener('visibilitychange', onVisChange);
+  }, []);
+
   const isStatic = reducedMotion || systemReduced;
 
   useEffect(() => {
-    if (isStatic || !parallaxEnabled) {
+    if (isStatic || !parallaxEnabled || isPageHidden) {
       setOffset({ x: 0, y: 0 });
       return;
     }
 
+    let rafId = 0;
     const handleMove = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse') return;
-      const nx = (event.clientX / window.innerWidth - 0.5) * -14;
-      const ny = (event.clientY / window.innerHeight - 0.5) * -10;
-      setOffset({ x: nx, y: ny });
+      const nx = (event.clientX / window.innerWidth - 0.5) * -10;
+      const ny = (event.clientY / window.innerHeight - 0.5) * -7;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        setOffset({ x: nx, y: ny });
+      });
     };
 
     window.addEventListener('pointermove', handleMove, { passive: true });
-    return () => window.removeEventListener('pointermove', handleMove);
-  }, [isStatic, parallaxEnabled]);
+    return () => {
+      window.removeEventListener('pointermove', handleMove);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [isStatic, parallaxEnabled, isPageHidden]);
 
-  const petalCount = atmosphereIntensity === 'low' ? 4 : atmosphereIntensity === 'rich' ? 10 : 7;
-  const moteCount = atmosphereIntensity === 'low' ? 4 : atmosphereIntensity === 'rich' ? 10 : 7;
+  const petalCount = atmosphereIntensity === 'low' ? 3 : atmosphereIntensity === 'rich' ? 6 : 5;
+  const moteCount = atmosphereIntensity === 'low' ? 3 : atmosphereIntensity === 'rich' ? 6 : 5;
+
+  const transformStyle = isStatic
+    ? 'none'
+    : `translate3d(${offset.x.toFixed(1)}px, ${offset.y.toFixed(1)}px, 0) scale(1.025)`;
 
   return (
     <>
       <div className="xx-env-root" aria-hidden="true">
         <div
-          className="xx-env-bleed"
-          style={{ backgroundImage: `url(${xianxiaRealmBg})` }}
-        />
-        <div
-          className="xx-env-backdrop"
+          className="xx-env-backdrop xx-env-backdrop--landscape"
           style={{
-            backgroundImage: `url(${xianxiaRealmBg})`,
-            transform: isStatic
-              ? 'none'
-              : `translate3d(${offset.x.toFixed(1)}px, ${offset.y.toFixed(1)}px, 0) scale(1.03)`,
+            backgroundImage: `url(${xianxiaPalaceWideBg})`,
+            transform: transformStyle,
           }}
         />
-        <div className="xx-env-scrim" />
+        <div
+          className="xx-env-backdrop xx-env-backdrop--portrait"
+          style={{
+            backgroundImage: `url(${xianxiaRealmPortraitBg})`,
+            transform: transformStyle,
+          }}
+        />
+        <div className={`xx-env-scrim xx-env-scrim--${scene}`} />
       </div>
 
       <div
-        className={`xx-env-atmosphere ${isStatic ? 'xx-env-atmosphere--static' : ''}`}
+        className={`xx-env-atmosphere ${isStatic ? 'xx-env-atmosphere--static' : ''} ${
+          isPageHidden ? 'xx-env-atmosphere--paused' : ''
+        }`.trim()}
         aria-hidden="true"
       >
-        <div className="xx-cloud xx-cloud--1" />
-        <div className="xx-cloud xx-cloud--2" />
-        <div className="xx-cloud xx-cloud--3" />
+        <div className="xx-sunbeam" />
+        <div className="xx-cloud xx-cloud--far" />
+        <div className="xx-cloud xx-cloud--mid" />
+        <div className="xx-cloud xx-cloud--near" />
 
         {!isStatic &&
           PETALS.slice(0, petalCount).map((petal) => (
@@ -136,8 +156,8 @@ export function XianxiaEnvironment({
               />
               <defs>
                 <linearGradient id={`petalGrad-${petal.id}`} x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#ffd8e8" />
-                  <stop offset="100%" stopColor="#e879a8" />
+                  <stop offset="0%" stopColor="#f4dfe4" />
+                  <stop offset="100%" stopColor="#c98d9d" />
                 </linearGradient>
               </defs>
             </svg>

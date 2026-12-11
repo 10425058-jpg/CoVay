@@ -1,3 +1,5 @@
+/* ===== Layered Premium Xianxia Environment ===== */
+
 .xx-env-root {
   position: fixed;
   inset: 0;
@@ -7,51 +9,90 @@
   background-color: var(--color-navy-950);
 }
 
-/* Soft edge-to-edge atmospheric bleed for widescreen displays */
-.xx-env-bleed {
-  position: absolute;
-  inset: -8%;
-  background-size: cover;
-  background-position: center 35%;
-  filter: blur(28px) saturate(1.15) brightness(0.62);
-  transform: scale(1.12);
-  opacity: 0.92;
-}
-
-/* Primary sharp owner-supplied Xianxia background artwork */
+/* Primary sharp Xianxia backdrop (panoramic 16:9 on landscape, portrait artwork on mobile) */
 .xx-env-backdrop {
   position: absolute;
-  inset: -24px;
+  inset: -18px;
   background-size: cover;
-  background-position: center 22%;
+  background-position: center 42%;
   background-repeat: no-repeat;
   will-change: transform;
-  transition: transform 240ms ease-out;
-  filter: saturate(1.06) contrast(1.03);
+  transition: transform 320ms ease-out;
 }
 
-/* On ultra-wide viewports, feather sides gently so full vertical palace & terrace stay luminous */
-@media (min-aspect-ratio: 11/10) {
-  .xx-env-backdrop {
-    background-size: cover;
-    background-position: center 32%;
+.xx-env-backdrop--landscape {
+  display: block;
+}
+
+.xx-env-backdrop--portrait {
+  display: none;
+  background-position: center 22%;
+}
+
+@media (max-aspect-ratio: 9/10) {
+  .xx-env-backdrop--landscape {
+    display: none;
+  }
+
+  .xx-env-backdrop--portrait {
+    display: block;
   }
 }
 
-/* Cinematic celestial gradient scrim for UI readability without obscuring art */
+/* Scene-aware cinematic atmospheric lighting & readability scrim */
 .xx-env-scrim {
   position: absolute;
   inset: 0;
+  transition: opacity 420ms var(--ease-celestial);
+}
+
+.xx-env-scrim--menu {
   background:
-    radial-gradient(circle at 68% 12%, rgba(250, 234, 173, 0.22) 0%, transparent 40%),
-    radial-gradient(circle at 22% 45%, rgba(166, 143, 242, 0.14) 0%, transparent 48%),
+    radial-gradient(ellipse 68% 44% at 54% 18%, rgba(230, 204, 138, 0.14) 0%, transparent 62%),
+    radial-gradient(ellipse 56% 52% at 50% 56%, rgba(16, 26, 43, 0.28) 0%, transparent 72%),
     linear-gradient(
       180deg,
-      rgba(7, 13, 28, 0.42) 0%,
-      rgba(9, 16, 36, 0.24) 36%,
-      rgba(9, 16, 36, 0.34) 68%,
-      rgba(7, 12, 26, 0.72) 100%
+      rgba(10, 17, 29, 0.56) 0%,
+      rgba(12, 20, 34, 0.22) 32%,
+      rgba(12, 20, 34, 0.32) 66%,
+      rgba(10, 16, 28, 0.78) 100%
     );
+}
+
+.xx-env-scrim--game {
+  background:
+    radial-gradient(ellipse 64% 64% at 50% 50%, rgba(12, 20, 34, 0.34) 0%, rgba(10, 17, 29, 0.62) 100%),
+    linear-gradient(
+      180deg,
+      rgba(10, 17, 29, 0.58) 0%,
+      rgba(13, 22, 37, 0.38) 50%,
+      rgba(10, 16, 28, 0.74) 100%
+    );
+}
+
+.xx-env-scrim--subscreen {
+  background:
+    radial-gradient(ellipse 75% 58% at 50% 25%, rgba(23, 36, 58, 0.42) 0%, rgba(10, 17, 29, 0.74) 100%),
+    linear-gradient(180deg, rgba(10, 17, 29, 0.64) 0%, rgba(10, 17, 29, 0.8) 100%);
+}
+
+/* Soft Volumetric Sunlight Rays (feathered edges so no hard border is ever visible) */
+.xx-sunbeam {
+  position: absolute;
+  top: -16%;
+  left: 26%;
+  width: 56vw;
+  height: 82vh;
+  background: radial-gradient(
+    ellipse 52% 68% at 54% 18%,
+    rgba(243, 228, 188, 0.14) 0%,
+    rgba(230, 204, 138, 0.06) 44%,
+    transparent 74%
+  );
+  transform-origin: top center;
+  transform: rotate(-14deg);
+  animation: xxSunbeamBreathe 18s ease-in-out infinite alternate;
+  pointer-events: none;
 }
 
 /* Atmospheric Overlay Layer */
@@ -63,43 +104,58 @@
   pointer-events: none;
 }
 
-/* Drifting Celestial Mist Clouds */
+/* Subtle Depth-Layered Clouds & Mist */
 .xx-cloud {
   position: absolute;
   border-radius: 50%;
-  filter: blur(42px);
-  opacity: 0.24;
+  filter: blur(36px);
+  opacity: 0.18;
   will-change: transform;
 }
 
-.xx-cloud--1 {
-  width: 65vw;
+.xx-cloud--far {
+  width: 58vw;
+  height: 18vh;
+  top: 22%;
+  left: -14%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(241, 232, 210, 0.42),
+    rgba(147, 181, 220, 0.12) 56%,
+    transparent 80%
+  );
+  animation: xxCloudDriftRight 58s ease-in-out infinite alternate;
+}
+
+.xx-cloud--mid {
+  width: 66vw;
   height: 22vh;
-  top: 14%;
-  left: -20%;
-  background: radial-gradient(ellipse at center, rgba(226, 238, 255, 0.65), rgba(166, 143, 242, 0.18) 55%, transparent 78%);
-  animation: xxCloudDriftRight 46s ease-in-out infinite alternate;
+  top: 52%;
+  right: -18%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(241, 232, 210, 0.36),
+    rgba(82, 124, 112, 0.12) 55%,
+    transparent 80%
+  );
+  animation: xxCloudDriftLeft 64s ease-in-out infinite alternate;
 }
 
-.xx-cloud--2 {
-  width: 72vw;
-  height: 26vh;
-  top: 48%;
-  right: -25%;
-  background: radial-gradient(ellipse at center, rgba(244, 247, 253, 0.58), rgba(120, 174, 248, 0.22) 55%, transparent 80%);
-  animation: xxCloudDriftLeft 54s ease-in-out infinite alternate;
+.xx-cloud--near {
+  width: 78vw;
+  height: 22vh;
+  bottom: -8%;
+  left: -8%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(220, 214, 198, 0.3),
+    rgba(35, 57, 87, 0.16) 58%,
+    transparent 82%
+  );
+  animation: xxCloudDriftRight 72s ease-in-out infinite alternate;
 }
 
-.xx-cloud--3 {
-  width: 85vw;
-  height: 28vh;
-  bottom: -6%;
-  left: -10%;
-  background: radial-gradient(ellipse at center, rgba(212, 226, 250, 0.5), rgba(166, 143, 242, 0.16) 55%, transparent 80%);
-  animation: xxCloudDriftRight 62s ease-in-out infinite alternate;
-}
-
-/* Floating Cherry Blossom Petals */
+/* Drifting Petals (Restrained Count & Subtle Opacity) */
 .xx-petal {
   position: absolute;
   top: -8%;
@@ -111,13 +167,17 @@
   animation-iteration-count: infinite;
 }
 
-/* Golden Spiritual Qi Particles */
+/* Gentle Antique-Gold Dust Motes */
 .xx-qi-mote {
   position: absolute;
   bottom: -6%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 248, 214, 0.98) 0%, rgba(230, 194, 104, 0.72) 45%, transparent 75%);
-  box-shadow: 0 0 10px rgba(250, 234, 173, 0.75);
+  background: radial-gradient(
+    circle,
+    rgba(243, 228, 188, 0.88) 0%,
+    rgba(198, 164, 92, 0.48) 48%,
+    transparent 76%
+  );
   opacity: 0;
   will-change: transform, opacity;
   animation-name: xxQiFloat;
@@ -125,9 +185,18 @@
   animation-iteration-count: infinite;
 }
 
+/* Pause cleanly when hidden or reduced-motion */
+.xx-env-atmosphere--paused .xx-cloud,
+.xx-env-atmosphere--paused .xx-petal,
+.xx-env-atmosphere--paused .xx-qi-mote,
+.xx-env-atmosphere--paused .xx-sunbeam {
+  animation-play-state: paused !important;
+}
+
 .xx-env-atmosphere--static .xx-cloud,
 .xx-env-atmosphere--static .xx-petal,
-.xx-env-atmosphere--static .xx-qi-mote {
+.xx-env-atmosphere--static .xx-qi-mote,
+.xx-env-atmosphere--static .xx-sunbeam {
   animation: none !important;
 }
 
@@ -136,21 +205,32 @@
   opacity: 0 !important;
 }
 
-@keyframes xxCloudDriftRight {
+@keyframes xxSunbeamBreathe {
   0% {
-    transform: translate3d(-4%, 0, 0) scale(1);
+    opacity: 0.65;
+    transform: rotate(-14deg) scale(1);
   }
   100% {
-    transform: translate3d(12%, 2%, 0) scale(1.06);
+    opacity: 0.95;
+    transform: rotate(-11deg) scale(1.04);
+  }
+}
+
+@keyframes xxCloudDriftRight {
+  0% {
+    transform: translate3d(-4%, 0, 0);
+  }
+  100% {
+    transform: translate3d(10%, 1.5%, 0);
   }
 }
 
 @keyframes xxCloudDriftLeft {
   0% {
-    transform: translate3d(4%, 0, 0) scale(1);
+    transform: translate3d(4%, 0, 0);
   }
   100% {
-    transform: translate3d(-12%, -2%, 0) scale(1.08);
+    transform: translate3d(-10%, -1.5%, 0);
   }
 }
 
@@ -159,36 +239,36 @@
     transform: translate3d(0, -10vh, 0) rotate(0deg);
     opacity: 0;
   }
-  10% {
-    opacity: 0.85;
+  12% {
+    opacity: 0.62;
   }
-  50% {
-    transform: translate3d(9vw, 48vh, 0) rotate(175deg);
-    opacity: 0.78;
+  52% {
+    transform: translate3d(8vw, 48vh, 0) rotate(165deg);
+    opacity: 0.56;
   }
   88% {
-    opacity: 0.65;
+    opacity: 0.42;
   }
   100% {
-    transform: translate3d(18vw, 108vh, 0) rotate(350deg);
+    transform: translate3d(15vw, 108vh, 0) rotate(330deg);
     opacity: 0;
   }
 }
 
 @keyframes xxQiFloat {
   0% {
-    transform: translate3d(0, 0, 0) scale(0.7);
+    transform: translate3d(0, 0, 0) scale(0.75);
     opacity: 0;
   }
   20% {
-    opacity: 0.85;
-  }
-  65% {
-    transform: translate3d(-16px, -55vh, 0) scale(1.1);
     opacity: 0.65;
   }
+  65% {
+    transform: translate3d(-12px, -52vh, 0) scale(1.05);
+    opacity: 0.45;
+  }
   100% {
-    transform: translate3d(14px, -96vh, 0) scale(0.5);
+    transform: translate3d(10px, -94vh, 0) scale(0.5);
     opacity: 0;
   }
 }
