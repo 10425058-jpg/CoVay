@@ -1,0 +1,91 @@
+import { formatNotation } from './board';
+import type { BoardSize, MoveRecord, Point, SavedGameRecord } from './types';
+
+function buildMoveRecords(size: BoardSize, coords: ReadonlyArray<Point>): MoveRecord[] {
+  return coords.map((pt, idx) => ({
+    moveNumber: idx + 1,
+    color: idx % 2 === 0 ? 'black' : 'white',
+    type: 'place',
+    point: pt,
+    captured: [],
+    timestamp: Date.now() - (coords.length - idx) * 1000,
+    notation: formatNotation(size, pt),
+  }));
+}
+
+/**
+ * Curated Xianxia study records so players can explore authentic joseki,
+ * corner enclosures, and tactical capture sequences in Replay Records.
+ */
+export const CURATED_REPLAY_RECORDS: SavedGameRecord[] = [
+  {
+    id: 'curated-celestial-9x9',
+    title: 'Moonlit Pavilion 9×9 Opening & Center Fight',
+    date: 'Classical Study',
+    mode: 'replay',
+    boardSize: 9,
+    ruleSet: 'chinese',
+    komi: 7.5,
+    blackPlayer: 'Elder Qing Lian',
+    whitePlayer: 'Sovereign Bai Yun',
+    resultSummary: 'Black +2.5 (Study)',
+    isCurated: true,
+    moves: buildMoveRecords(9, [
+      { row: 4, col: 4 },
+      { row: 2, col: 2 },
+      { row: 6, col: 6 },
+      { row: 6, col: 2 },
+      { row: 2, col: 6 },
+      { row: 4, col: 2 },
+      { row: 4, col: 6 },
+      { row: 5, col: 4 },
+      { row: 5, col: 5 },
+      { row: 3, col: 4 },
+      { row: 3, col: 5 },
+      { row: 4, col: 3 },
+      { row: 5, col: 3 },
+      { row: 4, col: 5 },
+      { row: 3, col: 3 },
+      { row: 3, col: 2 },
+      { row: 5, col: 2 },
+      { row: 6, col: 3 },
+      { row: 6, col: 4 },
+      { row: 5, col: 1 },
+      { row: 6, col: 5 },
+      { row: 2, col: 4 },
+    ]),
+  },
+  {
+    id: 'curated-jade-13x13',
+    title: 'Four-Corner Star Points — 13×13 Harmonious Fuseki',
+    date: 'Classical Study',
+    mode: 'replay',
+    boardSize: 13,
+    ruleSet: 'japanese',
+    komi: 6.5,
+    blackPlayer: 'Master Xuan Ming',
+    whitePlayer: 'Daoist Lin Feng',
+    resultSummary: 'White +1.5 (Study)',
+    isCurated: true,
+    moves: buildMoveRecords(13, [
+      { row: 3, col: 9 },
+      { row: 9, col: 3 },
+      { row: 9, col: 9 },
+      { row: 3, col: 3 },
+      { row: 6, col: 9 },
+      { row: 3, col: 6 },
+      { row: 9, col: 6 },
+      { row: 6, col: 3 },
+      { row: 5, col: 5 },
+      { row: 7, col: 7 },
+      { row: 5, col: 7 },
+      { row: 7, col: 5 },
+      { row: 6, col: 6 },
+      { row: 2, col: 8 },
+      { row: 2, col: 9 },
+      { row: 3, col: 8 },
+      { row: 4, col: 9 },
+      { row: 10, col: 4 },
+    ]),
+  },
+];
