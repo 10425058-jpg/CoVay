@@ -1,11 +1,4 @@
-import {
-  cloneBoard,
-  getOrthogonalNeighbors,
-  hashBoard,
-  isOnBoard,
-  opponentOf,
-  pointKey,
-} from './board';
+import { cloneBoard, hashBoard, isOnBoard, opponentOf } from './board';
 import type {
   BoardGrid,
   GameState,
@@ -15,9 +8,17 @@ import type {
   StoneGroup,
 } from './types';
 
+export interface IndexedGroups {
+  groups: StoneGroup[];
+  /** Maps flat cell index (row * size + col) -> group index, or -1 if empty */
+  groupIdByCell: Int16Array;
+}
+
 /**
  * Flood-fill to find the connected stone group and all unique shared liberties
  * starting from an occupied intersection.
+ * Uses flat Uint8Array bitmaps and an index-head integer queue for O(k) performance
+ * with zero string-key allocations.
  */
 export function getGroup(board: BoardGrid, start: Point): StoneGroup | null {
   const size = board.length;
@@ -25,28 +26,77 @@ export function getGroup(board: BoardGrid, start: Point): StoneGroup | null {
   const color = board[start.row]?.[start.col] ?? null;
   if (!color) return null;
 
-  const visited = new Set<string>([pointKey(start)]);
-  const libertySet = new Set<string>();
+  const total = size * size;
+  const visited = new Uint8Array(total);
+  const libSeen = new Uint8Array(total);
+  const startIdx = start.row * size + start.col;
+  visited[startIdx] = 1;
+
+  const queue: number[] = [startIdx];
   const stones: Point[] = [];
   const liberties: Point[] = [];
-  const queue: Point[] = [start];
+  let head = 0;
 
-  while (queue.length > 0) {
-    const curr = queue.shift()!;
-    stones.push(curr);
+  while (head < queue.length) {
+    const idx = queue[head++]!;
+    const r = (idx / size) | 0;
+    const c = idx - r * size;
+    stones.push({ row: r, col: c });
 
-    for (const n of getOrthogonalNeighbors(size, curr)) {
-      const nCell = board[n.row]?.[n.col] ?? null;
-      const nKey = pointKey(n);
-
-      if (nCell === null) {
-        if (!libertySet.has(nKey)) {
-          libertySet.add(nKey);
-          liberties.push(n);
+    // Up
+    if (r > 0) {
+      const ni = idx - size;
+      const nc = board[r - 1]![c];
+      if (nc === null) {
+        if (!libSeen[ni]) {
+          libSeen[ni] = 1;
+          liberties.push({ row: r - 1, col: c });
         }
-      } else if (nCell === color && !visited.has(nKey)) {
-        visited.add(nKey);
-        queue.push(n);
+      } else if (nc === color && !visited[ni]) {
+        visited[ni] = 1;
+        queue.push(ni);
+      }
+    }
+    // Down
+    if (r + 1 < size) {
+      const ni = idx + size;
+      const nc = board[r + 1]![c];
+      if (nc === null) {
+        if (!libSeen[ni]) {
+          libSeen[ni] = 1;
+          liberties.push({ row: r + 1, col: c });
+        }
+      } else if (nc === color && !visited[ni]) {
+        visited[ni] = 1;
+        queue.push(ni);
+      }
+    }
+    // Left
+    if (c > 0) {
+      const ni = idx - 1;
+      const nc = board[r]![c - 1];
+      if (nc === null) {
+        if (!libSeen[ni]) {
+          libSeen[ni] = 1;
+          liberties.push({ row: r, col: c - 1 });
+        }
+      } else if (nc === color && !visited[ni]) {
+        visited[ni] = 1;
+        queue.push(ni);
+      }
+    }
+    // Right
+    if (c + 1 < size) {
+      const ni = idx + 1;
+      const nc = board[r]![c + 1];
+      if (nc === null) {
+        if (!libSeen[ni]) {
+          libSeen[ni] = 1;
+          liberties.push({ row: r, col: c + 1 });
+        }
+      } else if (nc === color && !visited[ni]) {
+        visited[ni] = 1;
+        queue.push(ni);
       }
     }
   }
@@ -55,31 +105,109 @@ export function getGroup(board: BoardGrid, start: Point): StoneGroup | null {
 }
 
 /**
- * Returns every distinct connected stone group currently on the board.
+ * Single-pass board traversal indexing every connected stone group and mapping
+ * every cell to its group ID in O(N^2) time without string keys.
  */
-export function getAllGroups(board: BoardGrid): StoneGroup[] {
+export function indexGroups(board: BoardGrid): IndexedGroups {
   const size = board.length;
-  const visited = new Set<string>();
+  const total = size * size;
+  const groupIdByCell = new Int16Array(total);
+  groupIdByCell.fill(-1);
+
+  const libStamp = new Int32Array(total);
   const groups: StoneGroup[] = [];
+  const queue = new Int32Array(total);
+  let stamp = 0;
 
-  for (let row = 0; row < size; row++) {
-    for (let col = 0; col < size; col++) {
-      const cell = board[row]?.[col];
-      if (!cell) continue;
-      const key = `${row},${col}`;
-      if (visited.has(key)) continue;
+  for (let startIdx = 0; startIdx < total; startIdx++) {
+    if (groupIdByCell[startIdx] !== -1) continue;
+    const sr = (startIdx / size) | 0;
+    const sc = startIdx - sr * size;
+    const color = board[sr]![sc];
+    if (!color) continue;
 
-      const group = getGroup(board, { row, col });
-      if (group) {
-        groups.push(group);
-        for (const st of group.stones) {
-          visited.add(pointKey(st));
+    const gid = groups.length;
+    stamp++;
+    groupIdByCell[startIdx] = gid;
+
+    let head = 0;
+    let tail = 0;
+    queue[tail++] = startIdx;
+
+    const stones: Point[] = [];
+    const liberties: Point[] = [];
+
+    while (head < tail) {
+      const idx = queue[head++]!;
+      const r = (idx / size) | 0;
+      const c = idx - r * size;
+      stones.push({ row: r, col: c });
+
+      if (r > 0) {
+        const ni = idx - size;
+        const nc = board[r - 1]![c];
+        if (nc === null) {
+          if (libStamp[ni] !== stamp) {
+            libStamp[ni] = stamp;
+            liberties.push({ row: r - 1, col: c });
+          }
+        } else if (nc === color && groupIdByCell[ni] === -1) {
+          groupIdByCell[ni] = gid;
+          queue[tail++] = ni;
+        }
+      }
+      if (r + 1 < size) {
+        const ni = idx + size;
+        const nc = board[r + 1]![c];
+        if (nc === null) {
+          if (libStamp[ni] !== stamp) {
+            libStamp[ni] = stamp;
+            liberties.push({ row: r + 1, col: c });
+          }
+        } else if (nc === color && groupIdByCell[ni] === -1) {
+          groupIdByCell[ni] = gid;
+          queue[tail++] = ni;
+        }
+      }
+      if (c > 0) {
+        const ni = idx - 1;
+        const nc = board[r]![c - 1];
+        if (nc === null) {
+          if (libStamp[ni] !== stamp) {
+            libStamp[ni] = stamp;
+            liberties.push({ row: r, col: c - 1 });
+          }
+        } else if (nc === color && groupIdByCell[ni] === -1) {
+          groupIdByCell[ni] = gid;
+          queue[tail++] = ni;
+        }
+      }
+      if (c + 1 < size) {
+        const ni = idx + 1;
+        const nc = board[r]![c + 1];
+        if (nc === null) {
+          if (libStamp[ni] !== stamp) {
+            libStamp[ni] = stamp;
+            liberties.push({ row: r, col: c + 1 });
+          }
+        } else if (nc === color && groupIdByCell[ni] === -1) {
+          groupIdByCell[ni] = gid;
+          queue[tail++] = ni;
         }
       }
     }
+
+    groups.push({ color, stones, liberties });
   }
 
-  return groups;
+  return { groups, groupIdByCell };
+}
+
+/**
+ * Returns every distinct connected stone group currently on the board.
+ */
+export function getAllGroups(board: BoardGrid): StoneGroup[] {
+  return indexGroups(board).groups;
 }
 
 export interface PlacementEvaluation {
@@ -156,20 +284,31 @@ export function evaluatePlacement(
 
   const opponent = opponentOf(color);
   const captured: Point[] = [];
-  const capturedSet = new Set<string>();
+  const total = size * size;
+  const capturedMark = new Uint8Array(total);
+  const pr = point.row;
+  const pc = point.col;
 
-  // Step 1: Check all adjacent opponent groups; capture any with 0 liberties
-  for (const neighbor of getOrthogonalNeighbors(size, point)) {
-    if (nextBoard[neighbor.row]?.[neighbor.col] !== opponent) continue;
-    const key = pointKey(neighbor);
-    if (capturedSet.has(key)) continue;
+  // Step 1: Check up to 4 orthogonal opponent neighbors; capture any group with 0 liberties
+  const neighborCoords: Array<readonly [number, number]> = [];
+  if (pr > 0) neighborCoords.push([pr - 1, pc]);
+  if (pr + 1 < size) neighborCoords.push([pr + 1, pc]);
+  if (pc > 0) neighborCoords.push([pr, pc - 1]);
+  if (pc + 1 < size) neighborCoords.push([pr, pc + 1]);
 
-    const oppGroup = getGroup(nextBoard, neighbor);
+  for (let i = 0; i < neighborCoords.length; i++) {
+    const [nr, nc] = neighborCoords[i]!;
+    if (nextBoard[nr]![nc] !== opponent) continue;
+    const nIdx = nr * size + nc;
+    if (capturedMark[nIdx]) continue;
+
+    const oppGroup = getGroup(nextBoard, { row: nr, col: nc });
     if (oppGroup && oppGroup.liberties.length === 0) {
-      for (const st of oppGroup.stones) {
-        const sKey = pointKey(st);
-        if (!capturedSet.has(sKey)) {
-          capturedSet.add(sKey);
+      for (let s = 0; s < oppGroup.stones.length; s++) {
+        const st = oppGroup.stones[s]!;
+        const sIdx = st.row * size + st.col;
+        if (!capturedMark[sIdx]) {
+          capturedMark[sIdx] = 1;
           captured.push(st);
           nextBoard[st.row]![st.col] = null;
         }
@@ -192,17 +331,18 @@ export function evaluatePlacement(
   // Step 3: Check Ko / Positional Superko against board history
   const nextBoardHash = hashBoard(nextBoard);
   if (state.config.koRule === 'positional-superko') {
-    if (state.positionHistory.includes(nextBoardHash)) {
-      return {
-        valid: false,
-        error: 'SUPERKO_VIOLATION',
-        message: 'Superko rule: This move repeats a previous board position.',
-        captured: [],
-        nextKoPoint: null,
-      };
+    for (let h = state.positionHistory.length - 1; h >= 0; h--) {
+      if (state.positionHistory[h] === nextBoardHash) {
+        return {
+          valid: false,
+          error: 'SUPERKO_VIOLATION',
+          message: 'Superko rule: This move repeats a previous board position.',
+          captured: [],
+          nextKoPoint: null,
+        };
+      }
     }
   } else {
-    // Simple Ko: cannot recreate the immediately preceding board position (two plies ago)
     const prevHash =
       state.positionHistory.length >= 2
         ? state.positionHistory[state.positionHistory.length - 2]
@@ -218,9 +358,7 @@ export function evaluatePlacement(
     }
   }
 
-  // Step 4: Determine if this move creates a simple Ko point for the next player:
-  // Exactly 1 stone captured AND the placed stone forms a single-stone group with exactly 1 liberty
-  // (which is the captured point itself).
+  // Step 4: Detect simple Ko point (single-stone capture leaving single-stone group with 1 liberty at captured point)
   let nextKoPoint: Point | null = null;
   if (
     captured.length === 1 &&

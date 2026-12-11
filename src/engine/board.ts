@@ -50,17 +50,17 @@ export function getOrthogonalNeighbors(size: number, point: Point): Point[] {
 }
 
 export function hashBoard(board: BoardGrid): string {
-  const rows: string[] = [];
-  for (let r = 0; r < board.length; r++) {
+  const size = board.length;
+  let result = '';
+  for (let r = 0; r < size; r++) {
+    if (r > 0) result += '/';
     const row = board[r]!;
-    let s = '';
-    for (let c = 0; c < row.length; c++) {
+    for (let c = 0; c < size; c++) {
       const cell = row[c];
-      s += cell === 'black' ? 'B' : cell === 'white' ? 'W' : '.';
+      result += cell === 'black' ? 'B' : cell === 'white' ? 'W' : '.';
     }
-    rows.push(s);
   }
-  return rows.join('/');
+  return result;
 }
 
 export function formatNotation(size: BoardSize, point: Point): string {

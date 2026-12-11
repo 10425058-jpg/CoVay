@@ -76,11 +76,11 @@ interface GameStoreState {
   getLiveScore: () => ScoreResult;
 }
 
-let aiTimerId: number | null = null;
+let aiTimerId: ReturnType<typeof setTimeout> | null = null;
 
 function clearAITimer() {
   if (aiTimerId !== null) {
-    window.clearTimeout(aiTimerId);
+    globalThis.clearTimeout(aiTimerId);
     aiTimerId = null;
   }
 }
@@ -96,7 +96,7 @@ export const useGameStore = create<GameStoreState>((set, get) => {
       color: capturedColor,
     }));
     set((s) => ({ captureEffects: [...s.captureEffects, ...effects] }));
-    window.setTimeout(() => {
+    globalThis.setTimeout(() => {
       const ids = new Set(effects.map((e) => e.id));
       set((s) => ({
         captureEffects: s.captureEffects.filter((e) => !ids.has(e.id)),
@@ -108,22 +108,32 @@ export const useGameStore = create<GameStoreState>((set, get) => {
     const { mode, playerColor } = get();
     if (mode === 'practice') return;
 
-    const app = useAppStore.getState();
-    const userWon =
-      mode === 'ai'
-        ? finishedState.winner === playerColor
-        : finishedState.winner !== 'draw';
-
-    if (userWon) {
-      audioService.playVictory();
-    } else {
-      audioService.playDefeat();
+    // Local 2-Player has two human players on one device with no single account identity.
+    // Never attribute Local 2P wins/losses/gamesPlayed/streaks to the single player profile.
+    if (mode === 'local') {
+      if (finishedState.winner === 'draw') {
+        audioService.playClick();
+      } else {
+        audioService.playVictory();
+      }
+      return;
     }
 
-    if (mode === 'ai') {
-      app.recordMatchOutcome(userWon, userWon ? 200 : 75, userWon ? 180 : 80);
+    // AI match statistics belong strictly to the single player profile.
+    const app = useAppStore.getState();
+    if (finishedState.winner === 'draw') {
+      audioService.playClick();
+      app.recordMatchOutcome('draw', 110, 110);
+      return;
+    }
+
+    const userWon = finishedState.winner === playerColor;
+    if (userWon) {
+      audioService.playVictory();
+      app.recordMatchOutcome('win', 200, 180);
     } else {
-      app.recordMatchOutcome(true, 120, 110);
+      audioService.playDefeat();
+      app.recordMatchOutcome('loss', 75, 80);
     }
   };
 
@@ -134,7 +144,7 @@ export const useGameStore = create<GameStoreState>((set, get) => {
     if (gameState.currentTurn === playerColor) return;
 
     set({ aiThinking: true });
-    aiTimerId = window.setTimeout(() => {
+    aiTimerId = globalThis.setTimeout(() => {
       aiTimerId = null;
       const latest = get();
       if (latest.mode !== 'ai' || latest.gameState.status !== 'playing') {
@@ -378,6 +388,7 @@ export const useGameStore = create<GameStoreState>((set, get) => {
 
     handleFinalizeScoring: () => {
       const { gameState } = get();
+      if (gameState.status === 'finished') return;
       const finished = finalizeScoring(gameState);
       set({
         gameState: finished,
