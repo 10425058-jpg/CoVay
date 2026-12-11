@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { XianxiaEnvironment } from '@/components/environment/XianxiaEnvironment';
 import { MatchSetupModal } from '@/components/layout/MatchSetupModal';
 import { NotificationsModal } from '@/components/layout/NotificationsModal';
@@ -22,7 +22,7 @@ export function App() {
   const [entering, setEntering] = useState(true);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setEntering(false), 620);
+    const timer = window.setTimeout(() => setEntering(false), 540);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -33,34 +33,47 @@ export function App() {
     );
   }, [settings.reducedMotion]);
 
+  const envScene = screen === 'menu' ? 'menu' : screen === 'game' ? 'game' : 'subscreen';
+
   return (
     <>
-      {/* Separate Full-Screen Xianxia Realm Background & Atmospheric Layer */}
+      {/* Layered Xianxia Immortal Realm Background & Atmospheric Environment */}
       <XianxiaEnvironment
         reducedMotion={settings.reducedMotion}
         parallaxEnabled={settings.parallaxEnabled}
         atmosphereIntensity={screen === 'game' ? 'low' : 'normal'}
+        scene={envScene}
       />
 
-      {/* Initial Celestial Realm Curtain */}
+      {/* Initial Celestial Seal Curtain */}
       <AnimatePresence>
         {entering && (
           <LoadingScreen
             title="COVAY"
-            subtitle="Entering the Celestial Weiqi Sanctuary…"
+            subtitle="Entering the Immortal Go Realm…"
           />
         )}
       </AnimatePresence>
 
-      {/* Active Screen */}
-      {screen === 'menu' && <MainMenuScreen />}
-      {screen === 'game' && <GameScreen />}
-      {screen === 'replay' && <ReplayScreen />}
-      {screen === 'profile' && <ProfileScreen />}
-      {screen === 'leaderboard' && <LeaderboardScreen />}
-      {screen === 'collection' && <CollectionScreen />}
+      {/* Active Screen with Subtle Lightweight Transition */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={screen}
+          initial={settings.reducedMotion ? false : { opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={settings.reducedMotion ? undefined : { opacity: 0, y: -4 }}
+          transition={{ duration: settings.reducedMotion ? 0 : 0.18, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {screen === 'menu' && <MainMenuScreen />}
+          {screen === 'game' && <GameScreen />}
+          {screen === 'replay' && <ReplayScreen />}
+          {screen === 'profile' && <ProfileScreen />}
+          {screen === 'leaderboard' && <LeaderboardScreen />}
+          {screen === 'collection' && <CollectionScreen />}
+        </motion.div>
+      </AnimatePresence>
 
-      {/* Global Modals & Notifications */}
+      {/* Global Overlays & Notifications */}
       <SettingsModal />
       <NotificationsModal />
       <OnlineMatchModal />

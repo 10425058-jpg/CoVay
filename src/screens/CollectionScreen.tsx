@@ -11,36 +11,45 @@ import './screens.css';
 const BOARD_THEMES: Array<{
   id: BoardThemeId;
   name: string;
+  tier: string;
   desc: string;
   cost: number;
   swatchBg: string;
+  lineColor: string;
 }> = [
   {
     id: 'celestial-parchment',
-    name: 'Celestial Ink Parchment',
-    desc: 'Warm sunlit vellum wood with subtle ink-wash mountain horizon and imperial gold trim.',
+    name: 'Handcrafted Warm Walnut',
+    tier: 'Classic',
+    desc: 'Warm satin walnut timber with natural wood grain, antique-gold corner inlay, and crisp ebony lines.',
     cost: 0,
-    swatchBg: 'linear-gradient(145deg, #f5e9cf 0%, #e5cfa7 65%, #cfb182 100%)',
+    swatchBg: 'linear-gradient(145deg, #dfbe89 0%, #cba269 58%, #b0844c 100%)',
+    lineColor: 'rgba(45, 30, 16, 0.5)',
   },
   {
     id: 'imperial-kaya',
-    name: 'Imperial Golden Kaya',
-    desc: 'Rich traditional honey-amber Kaya timber prized by grandmasters of the palace.',
+    name: 'Imperial Roasted Kaya',
+    tier: 'Artisan',
+    desc: 'Deep amber-walnut palace timber prized by senior elders for long meditative matches.',
     cost: 0,
-    swatchBg: 'linear-gradient(145deg, #e7c079 0%, #c89348 65%, #9f6d2c 100%)',
+    swatchBg: 'linear-gradient(145deg, #bd8f57 0%, #9f703d 58%, #805529 100%)',
+    lineColor: 'rgba(33, 20, 8, 0.55)',
   },
   {
     id: 'jade-sanctuary',
     name: 'Ancient Jade Sanctuary',
-    desc: 'Luminous pale-celadon spirit jade etched with golden grid meridians.',
+    tier: 'Relic',
+    desc: 'Polished celadon spirit jade slab engraved with deep jade-ink meridians and gold hoshi.',
     cost: 450,
-    swatchBg: 'linear-gradient(145deg, #d7ede5 0%, #9ac7b8 65%, #6a9d8e 100%)',
+    swatchBg: 'linear-gradient(145deg, #d2e5de 0%, #b0cfc5 58%, #8db2a6 100%)',
+    lineColor: 'rgba(27, 58, 51, 0.45)',
   },
 ];
 
 const STONE_THEMES: Array<{
   id: StoneThemeId;
   name: string;
+  tier: string;
   desc: string;
   cost: number;
   blackBg: string;
@@ -48,27 +57,30 @@ const STONE_THEMES: Array<{
 }> = [
   {
     id: 'classic-yunzi',
-    name: 'Classic Yunnan Yunzi',
-    desc: 'Matte slate obsidian & warm clamshell white stones with balanced spiritual sheen.',
+    name: 'Obsidian & White Jade',
+    tier: 'Classic',
+    desc: 'Polished dark obsidian contrasted with translucent warm-ivory white jade stones.',
     cost: 0,
-    blackBg: 'radial-gradient(circle at 32% 28%, #545b66, #14171f 58%, #040507 100%)',
-    whiteBg: 'radial-gradient(circle at 32% 28%, #ffffff, #ebe8df 60%, #c5beae 100%)',
+    blackBg: 'radial-gradient(circle at 34% 28%, #494f5c, #1a1d24 54%, #090a0e 100%)',
+    whiteBg: 'radial-gradient(circle at 34% 26%, #fffef9, #efe8d6 60%, #c9beaa 100%)',
   },
   {
     id: 'celestial-jade',
-    name: 'Spirit Jade & Moonstone',
-    desc: 'Deep midnight-jade black stones paired with translucent celestial moonstone white.',
+    name: 'Deep Spirit Jade & Celadon',
+    tier: 'Artisan',
+    desc: 'Midnight spirit-jade black stones paired with cool luminous celadon white jade.',
     cost: 0,
-    blackBg: 'radial-gradient(circle at 32% 28%, #2e7366, #0d2b28 60%, #051112 100%)',
-    whiteBg: 'radial-gradient(circle at 32% 28%, #ffffff, #d9ecff 58%, #9dbce0 100%)',
+    blackBg: 'radial-gradient(circle at 34% 28%, #35665d, #142c2a 56%, #081314 100%)',
+    whiteBg: 'radial-gradient(circle at 34% 26%, #fdfefe, #e3eee9 58%, #b3c9c1 100%)',
   },
   {
     id: 'obsidian-pearl',
-    name: 'Imperial Obsidian & Gold Pearl',
-    desc: 'Gilded starlight obsidian contrasted against luminous golden-cream river pearls.',
+    name: 'Imperial Obsidian & Ivory Pearl',
+    tier: 'Relic',
+    desc: 'Warm bronze-lit obsidian stones paired with lustrous golden-ivory river pearls.',
     cost: 500,
-    blackBg: 'radial-gradient(circle at 32% 28%, #6c5938, #1b1718 55%, #070609 100%)',
-    whiteBg: 'radial-gradient(circle at 32% 28%, #fffef5, #f5e6c3 62%, #cfa969 100%)',
+    blackBg: 'radial-gradient(circle at 34% 28%, #5c4e36, #1c1817 55%, #0a0809 100%)',
+    whiteBg: 'radial-gradient(circle at 34% 26%, #fffef6, #f3e5c7 60%, #ccb080 100%)',
   },
 ];
 
@@ -83,55 +95,57 @@ export function CollectionScreen() {
   return (
     <div className="xx-app-shell">
       <div className="xx-subscreen">
-        <div className="xx-subscreen-header">
-          <SecondaryButton icon={<ArrowLeft size={16} />} onClick={() => setScreen('menu')}>
+        <header className="xx-subscreen-header">
+          <SecondaryButton size="sm" icon={<ArrowLeft size={15} />} onClick={() => setScreen('menu')}>
             Return to Pavilion
           </SecondaryButton>
-          <h1 className="xx-subscreen-title">Sacred Artifact Collection</h1>
+          <div className="xx-subscreen-heading">
+            <span className="xx-subscreen-kicker">Treasure Archive</span>
+            <h1 className="xx-subscreen-title">Sacred Artifact Collection</h1>
+          </div>
           <GoldBadge tone="gold" icon={<Sparkles size={13} />}>
-            {profile.spiritStones.toLocaleString()} Spirit Stones
+            <span className="tabular-nums">{profile.spiritStones.toLocaleString()} Spirit Stones</span>
           </GoldBadge>
-        </div>
+        </header>
 
-        <OrnatePanel title="Sacred Go Boards">
+        <OrnatePanel title="Handcrafted Go Boards">
           <div className="xx-collection-grid">
             {BOARD_THEMES.map((item) => {
               const unlocked = profile.unlockedBoards.includes(item.id);
               const equipped = profile.equippedBoard === item.id;
               return (
-                <div key={item.id} className="xx-collection-card">
-                  <div className="xx-collection-swatch" style={{ background: item.swatchBg }}>
+                <article
+                  key={item.id}
+                  className={`xx-collection-card ${equipped ? 'xx-collection-card--equipped' : ''}`}
+                >
+                  <div className="xx-collection-swatch xx-collection-swatch--board" style={{ background: item.swatchBg }}>
                     <div
+                      className="xx-collection-mini-grid"
                       style={{
-                        width: '72%',
-                        height: '62%',
-                        border: '1px solid rgba(55, 36, 18, 0.45)',
-                        backgroundImage:
-                          'linear-gradient(to right, rgba(55,36,18,0.32) 1px, transparent 1px), linear-gradient(to bottom, rgba(55,36,18,0.32) 1px, transparent 1px)',
-                        backgroundSize: '18px 18px',
+                        borderColor: item.lineColor,
+                        backgroundImage: `linear-gradient(to right, ${item.lineColor} 1px, transparent 1px), linear-gradient(to bottom, ${item.lineColor} 1px, transparent 1px)`,
                       }}
                     />
                   </div>
-                  <div>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
-                      <strong className="font-display" style={{ color: 'var(--color-gold-bright)' }}>
-                        {item.name}
-                      </strong>
-                      {equipped && <GoldBadge tone="jade">Equipped</GoldBadge>}
+                  <div className="xx-collection-meta">
+                    <div className="xx-collection-title-row">
+                      <strong className="font-display xx-collection-name">{item.name}</strong>
+                      <GoldBadge tone={equipped ? 'jade' : item.cost > 0 ? 'gold' : 'celestial'}>
+                        {equipped ? 'Equipped' : item.tier}
+                      </GoldBadge>
                     </div>
-                    <p style={{ fontSize: '0.78rem', color: 'var(--color-mist-muted)', marginTop: 4 }}>
-                      {item.desc}
-                    </p>
+                    <p className="xx-collection-desc">{item.desc}</p>
                   </div>
                   {unlocked ? (
                     <SecondaryButton
                       size="sm"
+                      tone={equipped ? 'jade' : 'navy'}
                       fullWidth
                       disabled={equipped}
                       icon={equipped ? <Check size={15} /> : undefined}
                       onClick={() => equipBoardTheme(item.id)}
                     >
-                      {equipped ? 'Equipped' : 'Equip Board'}
+                      {equipped ? 'Currently Equipped' : 'Equip Board'}
                     </SecondaryButton>
                   ) : (
                     <PrimaryButton
@@ -143,62 +157,45 @@ export function CollectionScreen() {
                       Unlock · {item.cost} Stones
                     </PrimaryButton>
                   )}
-                </div>
+                </article>
               );
             })}
           </div>
         </OrnatePanel>
 
-        <OrnatePanel title="Spiritual Go Stone Sets">
+        <OrnatePanel title="Precious Go Stone Sets">
           <div className="xx-collection-grid">
             {STONE_THEMES.map((item) => {
               const unlocked = profile.unlockedStones.includes(item.id);
               const equipped = profile.equippedStones === item.id;
               return (
-                <div key={item.id} className="xx-collection-card">
-                  <div
-                    className="xx-collection-swatch"
-                    style={{ background: 'linear-gradient(135deg, #1b2d52, #0d162c)' }}
-                  >
-                    <span
-                      style={{
-                        width: 42,
-                        height: 42,
-                        borderRadius: '50%',
-                        background: item.blackBg,
-                        boxShadow: '0 6px 14px rgba(0,0,0,0.7)',
-                      }}
-                    />
-                    <span
-                      style={{
-                        width: 42,
-                        height: 42,
-                        borderRadius: '50%',
-                        background: item.whiteBg,
-                        boxShadow: '0 6px 14px rgba(0,0,0,0.55)',
-                      }}
-                    />
+                <article
+                  key={item.id}
+                  className={`xx-collection-card ${equipped ? 'xx-collection-card--equipped' : ''}`}
+                >
+                  <div className="xx-collection-swatch xx-collection-swatch--stones">
+                    <span className="xx-collection-stone" style={{ background: item.blackBg }} />
+                    <span className="xx-collection-stone xx-collection-stone--light" style={{ background: item.whiteBg }} />
                   </div>
-                  <div>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
-                      <strong className="font-display" style={{ color: 'var(--color-gold-bright)' }}>
-                        {item.name}
-                      </strong>
-                      {equipped && <GoldBadge tone="jade">Equipped</GoldBadge>}
+                  <div className="xx-collection-meta">
+                    <div className="xx-collection-title-row">
+                      <strong className="font-display xx-collection-name">{item.name}</strong>
+                      <GoldBadge tone={equipped ? 'jade' : item.cost > 0 ? 'gold' : 'celestial'}>
+                        {equipped ? 'Equipped' : item.tier}
+                      </GoldBadge>
                     </div>
-                    <p style={{ fontSize: '0.78rem', color: 'var(--color-mist-muted)', marginTop: 4 }}>
-                      {item.desc}
-                    </p>
+                    <p className="xx-collection-desc">{item.desc}</p>
                   </div>
                   {unlocked ? (
                     <SecondaryButton
                       size="sm"
+                      tone={equipped ? 'jade' : 'navy'}
                       fullWidth
                       disabled={equipped}
                       icon={equipped ? <Check size={15} /> : undefined}
                       onClick={() => equipStoneTheme(item.id)}
                     >
-                      {equipped ? 'Equipped' : 'Equip Stones'}
+                      {equipped ? 'Currently Equipped' : 'Equip Stones'}
                     </SecondaryButton>
                   ) : (
                     <PrimaryButton
@@ -210,7 +207,7 @@ export function CollectionScreen() {
                       Unlock · {item.cost} Stones
                     </PrimaryButton>
                   )}
-                </div>
+                </article>
               );
             })}
           </div>

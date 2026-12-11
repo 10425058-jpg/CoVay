@@ -2,8 +2,8 @@ import { motion } from 'framer-motion';
 import {
   Bell,
   BookOpen,
+  ChevronRight,
   Compass,
-  Crown,
   Gem,
   Globe,
   ScrollText,
@@ -31,7 +31,7 @@ export function MainMenuScreen() {
 
   return (
     <div className="xx-app-shell">
-      {/* Top Cultivation HUD */}
+      {/* Top Imperial Pavilion HUD */}
       <header className="xx-menu-topbar">
         <button
           type="button"
@@ -55,22 +55,22 @@ export function MainMenuScreen() {
         </button>
 
         <div className="xx-topbar-right">
-          <div className="xx-currency-pill" title="Spirit Stones (earned from matches)">
-            <Sparkles size={15} color="#faeaad" />
+          <div className="xx-currency-pill tabular-nums" title="Spirit Stones (earned from AI matches)">
+            <Sparkles size={14} color="#e6cc8a" />
             <span>{profile.spiritStones.toLocaleString()}</span>
           </div>
-          <div className="xx-currency-pill" title="Jade Essence">
-            <Gem size={15} color="#64dab8" />
+          <div className="xx-currency-pill tabular-nums" title="Jade Essence">
+            <Gem size={14} color="#76a899" />
             <span>{profile.jadeEssence.toLocaleString()}</span>
           </div>
           <IconButton
-            icon={<Bell size={18} />}
+            icon={<Bell size={17} />}
             label="Notifications"
             showBadge={unreadCount > 0}
             onClick={() => setNotificationsOpen(true)}
           />
           <IconButton
-            icon={<Settings size={18} />}
+            icon={<Settings size={17} />}
             label="Settings"
             onClick={() => setSettingsOpen(true)}
           />
@@ -81,26 +81,30 @@ export function MainMenuScreen() {
       <main className="xx-menu-stage">
         <motion.div
           className="xx-menu-hero"
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="xx-menu-crest">
-            <Crown size={14} />
-            <span>Celestial Weiqi Sanctuary</span>
+          <div className="xx-menu-crest-row">
+            <span className="xx-menu-ornament-line" aria-hidden="true" />
+            <span className="xx-menu-crest">
+              <span className="xx-menu-seal" aria-hidden="true">圍棋</span>
+              <span>Immortal Go Realm</span>
+            </span>
+            <span className="xx-menu-ornament-line xx-menu-ornament-line--flip" aria-hidden="true" />
           </div>
           <h1 className="xx-menu-title">COVAY</h1>
           <p className="xx-menu-subtitle">
-            Ascend the Immortal Dao through the ancient art of Black &amp; White stones
+            Contemplate heaven and earth upon obsidian &amp; white jade
           </p>
         </motion.div>
 
         <motion.section
           className="xx-mode-grid"
           aria-label="Game Modes"
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.46, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
         >
           {/* 1. Play Against AI (Featured primary entry) */}
           <button
@@ -108,8 +112,8 @@ export function MainMenuScreen() {
             className="xx-mode-card xx-mode-card--featured"
             onClick={() => openMatchSetup('ai')}
           >
-            <div className="xx-mode-icon">
-              <Swords size={26} />
+            <div className="xx-mode-icon xx-mode-icon--featured">
+              <Swords size={24} />
             </div>
             <div className="xx-mode-text">
               <div className="xx-mode-title-row">
@@ -117,40 +121,21 @@ export function MainMenuScreen() {
                 <GoldBadge tone="gold">5 Cultivation Tiers</GoldBadge>
               </div>
               <p className="xx-mode-desc">
-                Duel heuristic Go spirit masters from Beginner to Expert on 9×9, 13×13, or 19×19
-                sacred boards.
+                Challenge offline spirit masters from Beginner to Expert across 9×9, 13×13, and
+                19×19 handcrafted boards.
               </p>
             </div>
+            <ChevronRight className="xx-mode-arrow" size={20} aria-hidden="true" />
           </button>
 
-          {/* 2. Online Match */}
-          <button
-            type="button"
-            className="xx-mode-card"
-            onClick={() => setOnlineModalOpen(true)}
-          >
-            <div className="xx-mode-icon">
-              <Globe size={24} />
-            </div>
-            <div className="xx-mode-text">
-              <div className="xx-mode-title-row">
-                <span className="xx-mode-title">Online Match</span>
-                <GoldBadge tone="lavender">Architecture</GoldBadge>
-              </div>
-              <p className="xx-mode-desc">
-                Inspect real-time WebSocket arena readiness, matchmaking contract &amp; server setup.
-              </p>
-            </div>
-          </button>
-
-          {/* 3. Play with Friend (Local 2-Player) */}
+          {/* 2. Play with Friend (Local 2-Player) */}
           <button
             type="button"
             className="xx-mode-card xx-mode-card--jade"
             onClick={() => openMatchSetup('local')}
           >
             <div className="xx-mode-icon">
-              <Users size={24} />
+              <Users size={22} />
             </div>
             <div className="xx-mode-text">
               <div className="xx-mode-title-row">
@@ -161,16 +146,17 @@ export function MainMenuScreen() {
                 Pass-and-play full Go rules on one device with Chinese or Japanese scoring &amp; komi.
               </p>
             </div>
+            <ChevronRight className="xx-mode-arrow" size={18} aria-hidden="true" />
           </button>
 
-          {/* 4. Practice Mode */}
+          {/* 3. Practice Mode */}
           <button
             type="button"
             className="xx-mode-card xx-mode-card--jade"
             onClick={() => openMatchSetup('practice')}
           >
             <div className="xx-mode-icon">
-              <Compass size={24} />
+              <Compass size={22} />
             </div>
             <div className="xx-mode-text">
               <div className="xx-mode-title-row">
@@ -178,34 +164,57 @@ export function MainMenuScreen() {
                 <GoldBadge tone="celestial">Free Study</GoldBadge>
               </div>
               <p className="xx-mode-desc">
-                Place or remove stones freely, inspect group liberties, and explore capture tactics.
+                Place or remove stones freely, inspect group liberties, and study capture tactics.
               </p>
             </div>
+            <ChevronRight className="xx-mode-arrow" size={18} aria-hidden="true" />
           </button>
 
-          {/* 5. Replay Records */}
+          {/* 4. Replay Records */}
           <button
             type="button"
             className="xx-mode-card"
             onClick={() => setScreen('replay')}
           >
             <div className="xx-mode-icon">
-              <ScrollText size={24} />
+              <ScrollText size={22} />
             </div>
             <div className="xx-mode-text">
               <div className="xx-mode-title-row">
                 <span className="xx-mode-title">Replay Records</span>
-                <GoldBadge tone="gold">Scroll Archive</GoldBadge>
+                <GoldBadge tone="gold">Archive</GoldBadge>
               </div>
               <p className="xx-mode-desc">
-                Step through your saved matches and curated classical Go study records move by move.
+                Review saved matches and curated classical Go study scrolls step by step.
               </p>
             </div>
+            <ChevronRight className="xx-mode-arrow" size={18} aria-hidden="true" />
+          </button>
+
+          {/* 5. Online Match */}
+          <button
+            type="button"
+            className="xx-mode-card xx-mode-card--subtle"
+            onClick={() => setOnlineModalOpen(true)}
+          >
+            <div className="xx-mode-icon">
+              <Globe size={22} />
+            </div>
+            <div className="xx-mode-text">
+              <div className="xx-mode-title-row">
+                <span className="xx-mode-title">Online Match</span>
+                <GoldBadge tone="lavender">Architecture</GoldBadge>
+              </div>
+              <p className="xx-mode-desc">
+                Inspect server architecture notes &amp; backend integration readiness.
+              </p>
+            </div>
+            <ChevronRight className="xx-mode-arrow" size={18} aria-hidden="true" />
           </button>
         </motion.section>
       </main>
 
-      {/* Bottom Navigation */}
+      {/* Bottom Imperial Dock Navigation */}
       <nav className="xx-bottom-nav" aria-label="Primary Navigation">
         <button
           type="button"

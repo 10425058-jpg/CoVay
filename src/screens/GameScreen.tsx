@@ -126,13 +126,20 @@ export function GameScreen() {
       ? `AI · ${aiMeta.label}`
       : mode === 'practice'
       ? 'Free Study'
-      : 'Celestial Guest';
+      : 'Guest Cultivator';
+
+  const scoreStageLabel =
+    gameState.status === 'finished'
+      ? 'Final Score'
+      : gameState.status === 'scoring'
+      ? 'Verification'
+      : 'Provisional';
 
   return (
     <div className="xx-app-shell">
-      {/* Top Bar */}
-      <header className="xx-menu-topbar" style={{ marginBottom: '0.5rem' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
+      {/* Top Match Header Bar */}
+      <header className="xx-menu-topbar xx-game-topbar">
+        <div className="xx-game-topbar-left">
           <SecondaryButton
             size="sm"
             icon={<ArrowLeft size={15} />}
@@ -144,7 +151,7 @@ export function GameScreen() {
             {gameState.config.size}×{gameState.config.size}
           </GoldBadge>
           <GoldBadge tone="jade">
-            {gameState.config.ruleSet === 'chinese' ? 'Chinese Rules' : 'Japanese Rules'} · Komi{' '}
+            {gameState.config.ruleSet === 'chinese' ? 'Chinese Area' : 'Japanese Territory'} · Komi{' '}
             {gameState.config.komi}
           </GoldBadge>
           {aiThinking && (
@@ -154,8 +161,8 @@ export function GameScreen() {
           )}
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <Tooltip content="Toggle Territory Preview">
+        <div className="xx-game-topbar-right">
+          <Tooltip content="Toggle Territory Overlay">
             <IconButton
               icon={<MapIcon size={17} />}
               label="Toggle territory overlay"
@@ -176,9 +183,9 @@ export function GameScreen() {
       </header>
 
       <div className="xx-game-layout">
-        {/* Left/Center Main Board Column */}
+        {/* Left / Center Primary Board Stage */}
         <div className="xx-game-stage">
-          {/* Player Info HUDs */}
+          {/* Player Cards */}
           <div className="xx-game-players-bar">
             <PlayerInfo
               name={blackName}
@@ -201,32 +208,23 @@ export function GameScreen() {
             />
           </div>
 
-          {/* Scoring Phase Action Banner */}
+          {/* Scoring Verification Banner */}
           {gameState.status === 'scoring' && (
             <OrnatePanel
-              elevated
-              style={{ width: '100%', maxWidth: 720 }}
+              variant="elevated"
+              className="xx-scoring-banner"
               padded={false}
             >
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '0.75rem',
-                  flexWrap: 'wrap',
-                  padding: '0.75rem 1rem',
-                }}
-              >
+              <div className="xx-scoring-banner-inner">
                 <div>
-                  <strong className="font-display" style={{ color: 'var(--color-gold-bright)' }}>
+                  <strong className="font-display xx-scoring-banner-title">
                     Scoring Verification Phase
                   </strong>
-                  <p style={{ fontSize: '0.78rem', color: 'var(--color-mist-silver)' }}>
-                    Click any dead stone group on the board to mark/unmark it, then confirm final score.
+                  <p className="xx-scoring-banner-desc">
+                    Select any dead stone group on the board to mark or unmark it, then accept the final score.
                   </p>
                 </div>
-                <div style={{ display: 'flex', gap: '0.5rem' }}>
+                <div className="xx-scoring-banner-actions">
                   <SecondaryButton size="sm" onClick={handleResumeFromScoring}>
                     Resume Play
                   </SecondaryButton>
@@ -243,7 +241,7 @@ export function GameScreen() {
             </OrnatePanel>
           )}
 
-          {/* Sacred SVG Go Board */}
+          {/* Handcrafted SVG Go Board */}
           <GoBoard
             board={gameState.board}
             size={gameState.config.size}
@@ -270,9 +268,9 @@ export function GameScreen() {
             onIntersectionClick={handleIntersectionClick}
           />
 
-          {/* Bottom Match Action Controls */}
+          {/* Gameplay Action Controls */}
           <div className="xx-game-controls-bar">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <div className="xx-game-controls-group">
               <SecondaryButton
                 size="sm"
                 icon={<Undo2 size={15} />}
@@ -292,6 +290,7 @@ export function GameScreen() {
               {mode !== 'practice' && (
                 <SecondaryButton
                   size="sm"
+                  tone="danger"
                   icon={<Flag size={15} />}
                   disabled={gameState.status === 'finished'}
                   onClick={handleResign}
@@ -301,7 +300,7 @@ export function GameScreen() {
               )}
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <div className="xx-game-controls-group">
               {gameState.status === 'finished' && (
                 <PrimaryButton size="sm" onClick={() => setShowResultModal(true)}>
                   View Verdict
@@ -318,11 +317,10 @@ export function GameScreen() {
           </div>
         </div>
 
-        {/* Right Sidebar: Practice Tools, Live Score Estimate & Move History */}
+        {/* Right Side Panel: Practice Tools, Score Ledger & Move Chronicle */}
         <aside className="xx-game-sidebar">
-          {/* Practice Mode Inspector & Setup Tools */}
           {mode === 'practice' && (
-            <OrnatePanel title="Practice Tools" elevated>
+            <OrnatePanel title="Practice Tools" variant="elevated">
               <div className="xx-practice-toolbar">
                 {(
                   [
@@ -345,6 +343,7 @@ export function GameScreen() {
                 ))}
                 <SecondaryButton
                   size="sm"
+                  tone="danger"
                   icon={<Trash2 size={14} />}
                   onClick={clearPracticeBoard}
                 >
@@ -353,29 +352,20 @@ export function GameScreen() {
               </div>
 
               {practiceTool === 'inspect' && (
-                <div
-                  style={{
-                    marginTop: '0.8rem',
-                    padding: '0.65rem 0.75rem',
-                    borderRadius: 'var(--radius-sm)',
-                    background: 'rgba(7, 13, 28, 0.72)',
-                    border: '1px solid rgba(100, 218, 184, 0.35)',
-                    fontSize: '0.8rem',
-                  }}
-                >
+                <div className="xx-inspect-card">
                   {inspectedGroup ? (
                     <>
-                      <strong style={{ color: 'var(--color-jade-light)' }}>
-                        {inspectedGroup.color === 'black' ? 'Black' : 'White'} Group Inspected
+                      <strong className="xx-inspect-title">
+                        {inspectedGroup.color === 'black' ? 'Obsidian (Black)' : 'White Jade'} Group
                       </strong>
-                      <div style={{ color: 'var(--color-mist-silver)', marginTop: 4 }}>
+                      <div className="xx-inspect-meta tabular-nums">
                         Connected Stones: <strong>{inspectedGroup.stones.length}</strong> · Shared
                         Liberties: <strong>{inspectedGroup.liberties.length}</strong>
                       </div>
                     </>
                   ) : (
-                    <span style={{ color: 'var(--color-mist-muted)' }}>
-                      Click any stone on the board to highlight its connected group and shared liberties.
+                    <span className="xx-inspect-empty">
+                      Select any stone on the board to inspect its connected group and liberties.
                     </span>
                   )}
                 </div>
@@ -383,69 +373,101 @@ export function GameScreen() {
             </OrnatePanel>
           )}
 
-          {/* Live Territory & Score Breakdown */}
+          {/* Score Ledger */}
           <OrnatePanel
-            title="Live Score Ledger"
+            title="Score Ledger"
             headerRight={
-              <GoldBadge tone={liveScore.winner === 'black' ? 'gold' : 'celestial'}>
-                {liveScore.winner === 'draw'
-                  ? 'Even'
-                  : `${liveScore.winner === 'black' ? 'Black' : 'White'} +${liveScore.margin.toFixed(1)}`}
+              <GoldBadge tone={gameState.status === 'finished' ? 'jade' : 'gold'}>
+                {scoreStageLabel}
               </GoldBadge>
             }
           >
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: '0.82rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span style={{ color: 'var(--color-mist-silver)' }}>Black Total</span>
-                <strong style={{ color: 'var(--color-gold-bright)' }}>
-                  {liveScore.blackTotal.toFixed(1)} pts
+            <div className="xx-ledger">
+              <div className="xx-ledger-lead">
+                <span className="xx-ledger-lead-label">Current Standing</span>
+                <strong className="xx-ledger-lead-value tabular-nums">
+                  {liveScore.winner === 'draw'
+                    ? 'Even Position'
+                    : `${liveScore.winner === 'black' ? 'Black' : 'White'} +${liveScore.margin.toFixed(1)}`}
                 </strong>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--color-mist-muted)' }}>
-                <span>Territory: {liveScore.blackTerritory}</span>
-                <span>Stones: {liveScore.blackStones}</span>
-                <span>Caps: {liveScore.blackCaptures}</span>
-              </div>
 
-              <hr style={{ border: 'none', borderTop: '1px solid rgba(230,194,104,0.18)', margin: '2px 0' }} />
+              <div className="xx-ledger-sides">
+                <div className="xx-ledger-side xx-ledger-side--black">
+                  <div className="xx-ledger-side-head">
+                    <span className="xx-stone-pip xx-stone-pip--black" aria-hidden="true" />
+                    <span>Black</span>
+                  </div>
+                  <div className="xx-ledger-total tabular-nums">
+                    {liveScore.blackTotal.toFixed(1)}
+                  </div>
+                  <dl className="xx-ledger-breakdown tabular-nums">
+                    <div>
+                      <dt>Territory</dt>
+                      <dd>{liveScore.blackTerritory}</dd>
+                    </div>
+                    <div>
+                      <dt>Stones</dt>
+                      <dd>{liveScore.blackStones}</dd>
+                    </div>
+                    <div>
+                      <dt>Captures</dt>
+                      <dd>{liveScore.blackCaptures}</dd>
+                    </div>
+                  </dl>
+                </div>
 
-              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span style={{ color: 'var(--color-mist-silver)' }}>
-                  White Total (incl. {liveScore.komi} komi)
-                </span>
-                <strong style={{ color: 'var(--color-celestial-blue-light)' }}>
-                  {liveScore.whiteTotal.toFixed(1)} pts
-                </strong>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--color-mist-muted)' }}>
-                <span>Territory: {liveScore.whiteTerritory}</span>
-                <span>Stones: {liveScore.whiteStones}</span>
-                <span>Caps: {liveScore.whiteCaptures}</span>
+                <div className="xx-ledger-side xx-ledger-side--white">
+                  <div className="xx-ledger-side-head">
+                    <span className="xx-stone-pip xx-stone-pip--white" aria-hidden="true" />
+                    <span>White</span>
+                  </div>
+                  <div className="xx-ledger-total tabular-nums">
+                    {liveScore.whiteTotal.toFixed(1)}
+                  </div>
+                  <dl className="xx-ledger-breakdown tabular-nums">
+                    <div>
+                      <dt>Territory</dt>
+                      <dd>{liveScore.whiteTerritory}</dd>
+                    </div>
+                    <div>
+                      <dt>Stones</dt>
+                      <dd>{liveScore.whiteStones}</dd>
+                    </div>
+                    <div>
+                      <dt>Caps / Komi</dt>
+                      <dd>
+                        {liveScore.whiteCaptures} / +{liveScore.komi}
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
               </div>
 
               <SecondaryButton
                 size="sm"
+                tone={showTerritoryOverlay ? 'jade' : 'navy'}
                 fullWidth
                 icon={<MapIcon size={14} />}
                 onClick={toggleTerritoryOverlay}
-                style={{ marginTop: 4 }}
               >
                 {showTerritoryOverlay ? 'Hide Territory Overlay' : 'Visualize Territory'}
               </SecondaryButton>
             </div>
           </OrnatePanel>
 
-          {/* Move History Ledger */}
+          {/* Move Chronicle */}
           <OrnatePanel
             title="Move Chronicle"
+            variant="parchment"
             headerRight={<GoldBadge tone="gold">{gameState.moveHistory.length} Moves</GoldBadge>}
           >
             {gameState.moveHistory.length === 0 ? (
-              <p style={{ fontSize: '0.8rem', color: 'var(--color-mist-muted)' }}>
-                Place the first Black stone on the sacred board to begin the chronicle.
+              <p className="xx-chronicle-empty">
+                Place the opening obsidian stone on the board to begin the match chronicle.
               </p>
             ) : (
-              <div className="xx-move-history-list">
+              <div className="xx-move-history-list tabular-nums">
                 {gameState.moveHistory.map((mv, idx) => {
                   const isLatest = idx === gameState.moveHistory.length - 1;
                   return (
@@ -453,6 +475,7 @@ export function GameScreen() {
                       key={mv.moveNumber}
                       className={`xx-move-chip ${isLatest ? 'xx-move-chip--latest' : ''}`}
                     >
+                      <span className="xx-move-num">{mv.moveNumber}.</span>
                       <span
                         className={`xx-stone-pip ${
                           mv.color === 'black' ? 'xx-stone-pip--black' : 'xx-stone-pip--white'
@@ -460,10 +483,10 @@ export function GameScreen() {
                         style={{ width: 10, height: 10 }}
                         aria-hidden="true"
                       />
-                      <span>
-                        #{mv.moveNumber} {mv.notation}
-                        {mv.captured.length > 0 ? ` ×${mv.captured.length}` : ''}
-                      </span>
+                      <span className="xx-move-coord">{mv.notation}</span>
+                      {mv.captured.length > 0 && (
+                        <span className="xx-move-cap">×{mv.captured.length}</span>
+                      )}
                     </div>
                   );
                 })}

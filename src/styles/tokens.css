@@ -1,60 +1,104 @@
 :root {
-  /* ===== Color Palette — Xianxia Celestial Realm ===== */
-  --color-celestial-blue: #4e91e8;
-  --color-celestial-blue-light: #89bfff;
-  --color-celestial-blue-deep: #22447a;
+  /* ===== Premium Xianxia Color System — Immortal Go Realm ===== */
+  /* Primary Midnight Navy & Imperial Blue Surfaces */
+  --color-navy-950: #0a111d;
+  --color-navy-900: #101a2b;
+  --color-navy-800: #17243a;
+  --color-navy-700: #233957;
+  --color-navy-600: #2e4a6f;
 
-  --color-mist-white: #f4f7fd;
-  --color-mist-silver: #d6e0f2;
-  --color-mist-muted: #98abc9;
+  /* Antique Brushed Gold & Imperial Brass */
+  --color-gold-deep: #7a602f;
+  --color-gold-mid: #a68545;
+  --color-gold: #c6a45c;
+  --color-gold-bright: #e6cc8a;
+  --color-gold-pale: #f3e4bc;
 
-  --color-jade: #38a88b;
-  --color-jade-light: #64dab8;
-  --color-jade-deep: #1b5c4d;
+  /* Polished Jade & Celadon */
+  --color-jade-deep: #24403a;
+  --color-jade: #527c70;
+  --color-jade-light: #76a899;
+  --color-jade-pale: #c9e3da;
 
-  --color-lavender: #a68ff2;
-  --color-lavender-soft: #d5c8fb;
+  /* Warm Ivory, Parchment & Mist Typography */
+  --color-ivory: #f1e8d2;
+  --color-mist-white: #f1e8d2;
+  --color-mist-silver: #cbbba0;
+  --color-mist-muted: #93a1b5;
 
-  --color-gold: #e6c268;
-  --color-gold-bright: #faeaad;
-  --color-gold-mid: #c79a3d;
-  --color-gold-deep: #7f591c;
+  /* Obsidian & Dark Lacquer Wood Materials */
+  --color-obsidian: #17191e;
+  --color-obsidian-deep: #0e1014;
+  --color-bronze-900: #1a1510;
+  --color-bronze-800: #2a2119;
+  --color-bronze-700: #463628;
+  --color-bronze-600: #68503a;
 
-  --color-navy-950: #070d1c;
-  --color-navy-900: #0d162c;
-  --color-navy-800: #152342;
-  --color-navy-700: #1f335c;
+  /* Celestial Accents (Restrained, Harmonious) */
+  --color-celestial-blue: #4c74a8;
+  --color-celestial-blue-light: #93b5dc;
+  --color-celestial-blue-deep: #233957;
+  --color-lavender: #8c82b8;
+  --color-lavender-soft: #c5bee3;
+  --color-blossom: #d9a7b3;
+  --color-blossom-deep: #b37384;
 
-  --color-bronze-900: #1f1712;
-  --color-bronze-800: #35271d;
-  --color-bronze-700: #553e2b;
-  --color-bronze-600: #7a5a3d;
+  /* Dignified Cinnabar Crimson (Destructive / Seal Accent) */
+  --color-crimson: #a8424a;
+  --color-crimson-bright: #cf636c;
+  --color-crimson-deep: #6b242a;
 
-  --color-blossom: #f3a4c3;
-  --color-blossom-deep: #d96f99;
+  /* ===== Layered Material Surfaces ===== */
+  /* Level 1: Primary Panel (Midnight Navy Lacquer) */
+  --surface-panel-primary: linear-gradient(
+    165deg,
+    rgba(23, 36, 58, 0.92) 0%,
+    rgba(16, 26, 43, 0.95) 55%,
+    rgba(12, 20, 34, 0.97) 100%
+  );
+  /* Level 2: Secondary Panel (Recessed Imperial Navy) */
+  --surface-panel-secondary: linear-gradient(
+    165deg,
+    rgba(18, 29, 48, 0.84) 0%,
+    rgba(13, 21, 35, 0.9) 100%
+  );
+  /* Level 3: Elevated / Floating Card */
+  --surface-panel-elevated: linear-gradient(
+    160deg,
+    rgba(30, 47, 74, 0.94) 0%,
+    rgba(18, 29, 48, 0.96) 60%,
+    rgba(13, 22, 37, 0.98) 100%
+  );
+  /* Level 4: Modal Surface */
+  --surface-modal: linear-gradient(
+    168deg,
+    rgba(25, 39, 63, 0.97) 0%,
+    rgba(15, 24, 40, 0.99) 100%
+  );
+  /* Level 5: Parchment / Historical Record Inset */
+  --surface-parchment-dark: linear-gradient(
+    165deg,
+    rgba(31, 38, 52, 0.82) 0%,
+    rgba(20, 26, 38, 0.9) 100%
+  );
+  /* Back-compat aliases */
+  --surface-panel: var(--surface-panel-primary);
+  --surface-glass: rgba(16, 26, 43, 0.78);
+  --surface-bronze: linear-gradient(160deg, rgba(42, 33, 25, 0.94), rgba(22, 17, 13, 0.97));
 
-  --color-crimson: #d9535e;
-  --color-crimson-deep: #8c2630;
-
-  /* Semantic Surfaces */
-  --surface-panel: linear-gradient(160deg, rgba(16, 27, 52, 0.88), rgba(10, 17, 35, 0.94));
-  --surface-panel-elevated: linear-gradient(165deg, rgba(22, 36, 68, 0.92), rgba(12, 20, 40, 0.96));
-  --surface-glass: rgba(12, 21, 42, 0.72);
-  --surface-bronze: linear-gradient(160deg, rgba(53, 39, 29, 0.94), rgba(26, 19, 14, 0.96));
-
-  /* ===== Typography ===== */
-  --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  /* ===== Typography System ===== */
+  --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
+  --text-xs: 0.78rem;
+  --text-sm: 0.885rem;
+  --text-base: 0.985rem;
   --text-lg: 1.125rem;
   --text-xl: 1.35rem;
-  --text-2xl: 1.75rem;
-  --text-3xl: 2.35rem;
-  --text-hero: clamp(2.1rem, 4.5vw, 3.6rem);
+  --text-2xl: 1.7rem;
+  --text-3xl: 2.25rem;
+  --text-hero: clamp(2.15rem, 4.4vw, 3.45rem);
 
   /* ===== Spacing ===== */
   --space-1: 0.25rem;
@@ -67,35 +111,38 @@
   --space-10: 2.5rem;
   --space-12: 3rem;
 
-  /* ===== Radii & Borders ===== */
+  /* ===== Radii & Carved Antique-Gold Borders ===== */
   --radius-xs: 4px;
   --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
+  --radius-md: 11px;
+  --radius-lg: 15px;
+  --radius-xl: 20px;
   --radius-full: 9999px;
 
-  --border-gold-subtle: 1px solid rgba(230, 194, 104, 0.28);
-  --border-gold-strong: 1px solid rgba(230, 194, 104, 0.62);
-  --border-jade-subtle: 1px solid rgba(99, 218, 184, 0.35);
+  --border-gold-hairline: 1px solid rgba(198, 164, 92, 0.22);
+  --border-gold-subtle: 1px solid rgba(198, 164, 92, 0.36);
+  --border-gold-strong: 1px solid rgba(230, 204, 138, 0.62);
+  --border-jade-subtle: 1px solid rgba(118, 168, 153, 0.38);
 
-  /* ===== Shadows & Glows ===== */
-  --shadow-sm: 0 4px 12px rgba(4, 8, 20, 0.35);
-  --shadow-md: 0 10px 28px rgba(4, 8, 20, 0.52);
-  --shadow-lg: 0 20px 50px rgba(3, 6, 16, 0.72);
-  --shadow-inset-gold: inset 0 1px 0 rgba(250, 234, 173, 0.28), inset 0 -1px 0 rgba(127, 89, 28, 0.4);
+  /* ===== Controlled Shadows & Refined Highlights ===== */
+  --shadow-sm: 0 4px 14px rgba(5, 9, 18, 0.42);
+  --shadow-md: 0 12px 30px rgba(4, 8, 16, 0.56);
+  --shadow-lg: 0 22px 54px rgba(3, 6, 13, 0.74);
+  --shadow-inset-gold:
+    inset 0 1px 0 rgba(230, 204, 138, 0.24),
+    inset 0 -1px 0 rgba(10, 16, 28, 0.65);
 
-  --glow-gold: 0 0 18px rgba(230, 194, 104, 0.38), 0 0 38px rgba(230, 194, 104, 0.16);
-  --glow-jade: 0 0 16px rgba(56, 168, 139, 0.42), 0 0 32px rgba(56, 168, 139, 0.18);
-  --glow-celestial: 0 0 20px rgba(137, 191, 255, 0.35), 0 0 44px rgba(166, 143, 242, 0.2);
+  --glow-gold: 0 10px 28px rgba(4, 8, 16, 0.55), 0 0 20px rgba(198, 164, 92, 0.24);
+  --glow-jade: 0 8px 22px rgba(4, 8, 16, 0.48), 0 0 18px rgba(82, 124, 112, 0.28);
+  --glow-celestial: 0 10px 26px rgba(4, 8, 16, 0.52), 0 0 22px rgba(76, 116, 168, 0.22);
 
   /* ===== Animation Durations & Easings ===== */
   --duration-fast: 150ms;
-  --duration-normal: 260ms;
-  --duration-slow: 450ms;
-  --duration-ambient: 18s;
+  --duration-normal: 250ms;
+  --duration-slow: 420ms;
+  --duration-ambient: 26s;
   --ease-celestial: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
 
   /* ===== Z-Index Layers ===== */
   --z-bg: 0;
