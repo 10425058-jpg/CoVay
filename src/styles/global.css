@@ -13,8 +13,9 @@ body,
   min-height: 100dvh;
   overflow-x: hidden;
   background-color: var(--color-navy-950);
-  color: var(--color-mist-white);
+  color: var(--color-ivory);
   font-family: var(--font-sans);
+  font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -22,13 +23,12 @@ body,
 
 body {
   position: relative;
-  line-height: 1.5;
-  selection-background-color: rgba(230, 194, 104, 0.35);
+  line-height: 1.52;
 }
 
 ::selection {
-  background: rgba(230, 194, 104, 0.32);
-  color: var(--color-gold-bright);
+  background: rgba(198, 164, 92, 0.3);
+  color: var(--color-gold-pale);
 }
 
 button,
@@ -49,28 +49,28 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 2px solid var(--color-gold-bright);
   outline-offset: 2px;
 }
 
-/* Custom Xianxia Scrollbar */
+/* Refined Antique Gold Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(9, 15, 32, 0.65);
+  background: rgba(10, 17, 29, 0.72);
   border-radius: var(--radius-full);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(230, 194, 104, 0.55), rgba(127, 89, 28, 0.7));
+  background: linear-gradient(180deg, rgba(198, 164, 92, 0.55), rgba(122, 96, 47, 0.72));
   border-radius: var(--radius-full);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, rgba(250, 234, 173, 0.8), rgba(199, 154, 61, 0.85));
+  background: linear-gradient(180deg, rgba(230, 204, 138, 0.8), rgba(166, 133, 69, 0.85));
 }
 
 .font-display {
@@ -79,6 +79,10 @@ select:focus-visible,
 
 .font-serif {
   font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 .sr-only {

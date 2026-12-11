@@ -40,16 +40,18 @@ export function PlayerInfo({
         </div>
         <span className="xx-player-rank">{subtitle ? `${rank} · ${subtitle}` : rank}</span>
         <div className="xx-player-stats">
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+          <span className="xx-player-stone-chip">
             <span
               className={`xx-stone-pip ${
                 stoneColor === 'black' ? 'xx-stone-pip--black' : 'xx-stone-pip--white'
               }`}
               aria-hidden="true"
             />
-            <span>{stoneColor === 'black' ? 'Black' : 'White'}</span>
+            <span>{stoneColor === 'black' ? 'Obsidian' : 'White Jade'}</span>
           </span>
-          <span>Captures: {captures}</span>
+          <span className="tabular-nums">
+            Captures: <strong style={{ color: 'var(--color-ivory)' }}>{captures}</strong>
+          </span>
         </div>
       </div>
     </div>
