@@ -1,0 +1,139 @@
+/* ===== Xianxia Go Board Frame & Surface ===== */
+
+.xx-board-outer {
+  position: relative;
+  width: 100%;
+  max-width: min(720px, 76dvh);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+/* Celestial golden spiritual halo behind the sacred board */
+.xx-board-aura {
+  position: absolute;
+  inset: -14px;
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(250, 234, 173, 0.34), transparent 52%),
+    radial-gradient(circle at 50% 100%, rgba(230, 194, 104, 0.3), transparent 52%),
+    radial-gradient(circle at 0% 50%, rgba(137, 191, 255, 0.24), transparent 45%),
+    radial-gradient(circle at 100% 50%, rgba(166, 143, 242, 0.24), transparent 45%);
+  filter: blur(14px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.xx-board-frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: clamp(8px, 1.8vw, 15px);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #f3dc9a 0%, #c89f54 24%, #8d682a 55%, #d6b26a 82%, #f4df9e 100%);
+  box-shadow:
+    0 22px 54px rgba(4, 8, 22, 0.72),
+    0 0 28px rgba(230, 194, 104, 0.28),
+    inset 0 2px 3px rgba(255, 250, 224, 0.8),
+    inset 0 -3px 6px rgba(68, 43, 12, 0.65);
+}
+
+.xx-board-inner-bevel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 11px;
+  overflow: hidden;
+  border: 1.5px solid rgba(92, 62, 22, 0.72);
+  box-shadow: inset 0 0 18px rgba(72, 48, 20, 0.24);
+}
+
+/* Sculpted Xianxia corner ornaments */
+.xx-board-ornament {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 2px 4px rgba(32, 18, 4, 0.55));
+}
+
+.xx-board-ornament--tl {
+  top: -3px;
+  left: -3px;
+}
+
+.xx-board-ornament--tr {
+  top: -3px;
+  right: -3px;
+  transform: scaleX(-1);
+}
+
+.xx-board-ornament--bl {
+  bottom: -3px;
+  left: -3px;
+  transform: scaleY(-1);
+}
+
+.xx-board-ornament--br {
+  bottom: -3px;
+  right: -3px;
+  transform: scale(-1);
+}
+
+.xx-board-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.xx-board-svg--disabled {
+  cursor: default;
+}
+
+/* Stone placement animation */
+.xx-stone-appear {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xxStonePop 210ms var(--ease-spring) both;
+}
+
+.xx-capture-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xxCaptureBurst 520ms ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes xxStonePop {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.35;
+  }
+  70% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes xxCaptureBurst {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}

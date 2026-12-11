@@ -1,0 +1,672 @@
+/* ===== Xianxia Design System Components ===== */
+
+/* Primary Button — Imperial Gold & Celestial Jade */
+.xx-btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1.45rem;
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #1a1207;
+  background: linear-gradient(135deg, #faeaad 0%, #e6c268 48%, #c79a3d 100%);
+  border: 1px solid rgba(255, 245, 204, 0.85);
+  box-shadow: 0 6px 20px rgba(199, 154, 61, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -2px 4px rgba(112, 74, 15, 0.38);
+  transition: transform var(--duration-fast) var(--ease-celestial), box-shadow var(--duration-fast) var(--ease-celestial), filter var(--duration-fast);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.xx-btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 0.6s var(--ease-celestial);
+  pointer-events: none;
+}
+
+.xx-btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(230, 194, 104, 0.5), 0 0 24px rgba(250, 234, 173, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  filter: brightness(1.04);
+}
+
+.xx-btn-primary:hover:not(:disabled)::after {
+  transform: translateX(120%);
+}
+
+.xx-btn-primary:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+}
+
+.xx-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.4);
+}
+
+.xx-btn-primary.xx-btn-jade {
+  color: #f4fdf9;
+  background: linear-gradient(135deg, #4ecba7 0%, #2b8f74 52%, #195c4b 100%);
+  border: 1px solid rgba(154, 242, 215, 0.65);
+  box-shadow: 0 6px 20px rgba(38, 145, 118, 0.38), inset 0 1px 0 rgba(190, 255, 236, 0.45);
+}
+
+.xx-btn-primary.xx-btn-danger {
+  color: #fff4f5;
+  background: linear-gradient(135deg, #e36570 0%, #b53440 55%, #7c1f28 100%);
+  border: 1px solid rgba(255, 176, 183, 0.55);
+  box-shadow: 0 6px 18px rgba(181, 52, 64, 0.4);
+}
+
+.xx-btn-sm {
+  padding: 0.48rem 0.95rem;
+  font-size: var(--text-xs);
+}
+
+.xx-btn-lg {
+  padding: 0.9rem 1.85rem;
+  font-size: var(--text-base);
+}
+
+.xx-btn-full {
+  width: 100%;
+}
+
+/* Secondary Button — Celestial Navy & Gold Filigree */
+.xx-btn-secondary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.68rem 1.35rem;
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  letter-spacing: 0.05em;
+  color: var(--color-gold-bright);
+  background: linear-gradient(160deg, rgba(22, 37, 72, 0.88), rgba(11, 19, 38, 0.94));
+  border: 1px solid rgba(230, 194, 104, 0.46);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(250, 234, 173, 0.2);
+  backdrop-filter: blur(10px);
+  transition: transform var(--duration-fast) var(--ease-celestial), border-color var(--duration-fast), box-shadow var(--duration-fast), background var(--duration-fast);
+  white-space: nowrap;
+}
+
+.xx-btn-secondary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: rgba(250, 234, 173, 0.85);
+  background: linear-gradient(160deg, rgba(31, 51, 95, 0.92), rgba(16, 27, 52, 0.96));
+  box-shadow: var(--shadow-md), 0 0 16px rgba(230, 194, 104, 0.25);
+}
+
+.xx-btn-secondary:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+}
+
+.xx-btn-secondary:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* Circular Bronze & Gold Medallion Icon Button */
+.xx-icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  color: var(--color-gold-bright);
+  background: radial-gradient(circle at 35% 28%, #4b3a2c 0%, #271e18 65%, #16100d 100%);
+  border: 2px solid rgba(230, 194, 104, 0.72);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.52), inset 0 1px 3px rgba(250, 234, 173, 0.35), 0 0 0 2px rgba(22, 16, 13, 0.65);
+  transition: transform var(--duration-fast) var(--ease-spring), box-shadow var(--duration-fast), border-color var(--duration-fast), color var(--duration-fast);
+  flex-shrink: 0;
+}
+
+.xx-icon-btn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.05);
+  border-color: var(--color-gold-bright);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6), 0 0 18px rgba(230, 194, 104, 0.45), inset 0 1px 4px rgba(255, 250, 224, 0.55);
+  color: #ffffff;
+}
+
+.xx-icon-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.xx-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.xx-icon-btn--sm {
+  width: 36px;
+  height: 36px;
+}
+
+.xx-icon-btn--lg {
+  width: 54px;
+  height: 54px;
+}
+
+.xx-icon-btn--active {
+  background: radial-gradient(circle at 35% 28%, #2e7e6a 0%, #16443a 70%, #0d2924 100%);
+  border-color: var(--color-jade-light);
+  box-shadow: 0 0 18px rgba(99, 218, 184, 0.5), inset 0 1px 3px rgba(190, 255, 236, 0.45);
+}
+
+.xx-icon-btn-dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-crimson);
+  border: 1.5px solid #fff5db;
+  box-shadow: 0 0 8px rgba(217, 83, 94, 0.85);
+}
+
+/* Ornate Panel — Ancient Celestial Jade & Gold Trim */
+.xx-panel {
+  position: relative;
+  border-radius: var(--radius-lg);
+  background: var(--surface-panel);
+  border: 1px solid rgba(230, 194, 104, 0.36);
+  box-shadow: var(--shadow-md), var(--shadow-inset-gold);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.xx-panel--elevated {
+  background: var(--surface-panel-elevated);
+  border-color: rgba(230, 194, 104, 0.55);
+  box-shadow: var(--shadow-lg), var(--glow-gold), var(--shadow-inset-gold);
+}
+
+.xx-panel-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border-color: rgba(250, 234, 173, 0.72);
+  border-style: solid;
+}
+
+.xx-panel-corner--tl {
+  top: 6px;
+  left: 6px;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: 4px;
+}
+
+.xx-panel-corner--tr {
+  top: 6px;
+  right: 6px;
+  border-width: 2px 2px 0 0;
+  border-top-right-radius: 4px;
+}
+
+.xx-panel-corner--bl {
+  bottom: 6px;
+  left: 6px;
+  border-width: 0 0 2px 2px;
+  border-bottom-left-radius: 4px;
+}
+
+.xx-panel-corner--br {
+  bottom: 6px;
+  right: 6px;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: 4px;
+}
+
+.xx-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid rgba(230, 194, 104, 0.2);
+}
+
+.xx-panel-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-gold-bright);
+  text-shadow: 0 2px 10px rgba(230, 194, 104, 0.25);
+}
+
+.xx-panel-body {
+  padding: var(--space-5);
+}
+
+/* Gold Badge */
+.xx-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.68rem;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.xx-badge--gold {
+  color: var(--color-gold-bright);
+  background: linear-gradient(135deg, rgba(199, 154, 61, 0.28), rgba(127, 89, 28, 0.4));
+  border: 1px solid rgba(230, 194, 104, 0.52);
+  box-shadow: inset 0 1px 0 rgba(250, 234, 173, 0.25);
+}
+
+.xx-badge--jade {
+  color: #c8ffef;
+  background: linear-gradient(135deg, rgba(56, 168, 139, 0.3), rgba(27, 92, 77, 0.45));
+  border: 1px solid rgba(100, 218, 184, 0.48);
+}
+
+.xx-badge--celestial {
+  color: #dcecff;
+  background: linear-gradient(135deg, rgba(78, 145, 232, 0.3), rgba(50, 74, 138, 0.45));
+  border: 1px solid rgba(137, 191, 255, 0.48);
+}
+
+.xx-badge--lavender {
+  color: #ede6ff;
+  background: linear-gradient(135deg, rgba(166, 143, 242, 0.3), rgba(88, 68, 156, 0.45));
+  border: 1px solid rgba(213, 200, 251, 0.48);
+}
+
+/* Player Avatar Medallion */
+.xx-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #2a3e72 0%, #111b36 72%, #080d1d 100%);
+  border: 2.5px solid var(--color-gold);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55), inset 0 0 10px rgba(137, 191, 255, 0.28);
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.xx-avatar--sm {
+  width: 40px;
+  height: 40px;
+  font-size: 0.9rem;
+}
+
+.xx-avatar--md {
+  width: 52px;
+  height: 52px;
+  font-size: 1.15rem;
+}
+
+.xx-avatar--lg {
+  width: 72px;
+  height: 72px;
+  font-size: 1.65rem;
+}
+
+.xx-avatar--active {
+  border-color: var(--color-gold-bright);
+  box-shadow: 0 0 0 3px rgba(230, 194, 104, 0.26), 0 0 22px rgba(250, 234, 173, 0.65);
+}
+
+.xx-avatar-glyph {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-gold-bright);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+  user-select: none;
+}
+
+.xx-avatar-ring {
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1px dashed rgba(250, 234, 173, 0.55);
+  pointer-events: none;
+  animation: xxSpinSlow 16s linear infinite;
+}
+
+/* Player Info Banner (inspired by Xianxia reference HUD) */
+.xx-player-info {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(16, 27, 52, 0.9), rgba(10, 17, 34, 0.94));
+  border: 1.5px solid rgba(230, 194, 104, 0.42);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(250, 234, 173, 0.18);
+  backdrop-filter: blur(12px);
+  transition: border-color var(--duration-normal), box-shadow var(--duration-normal), transform var(--duration-normal);
+  min-width: 0;
+}
+
+.xx-player-info--reverse {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.xx-player-info--active {
+  border-color: var(--color-gold-bright);
+  box-shadow: 0 8px 24px rgba(5, 10, 24, 0.55), 0 0 20px rgba(230, 194, 104, 0.32);
+}
+
+.xx-player-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.xx-player-name-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.xx-player-info--reverse .xx-player-name-row {
+  flex-direction: row-reverse;
+}
+
+.xx-player-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  color: var(--color-mist-white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.xx-player-rank {
+  font-size: 0.72rem;
+  color: var(--color-gold);
+  letter-spacing: 0.03em;
+}
+
+.xx-player-stats {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: var(--text-xs);
+  color: var(--color-mist-silver);
+}
+
+.xx-player-info--reverse .xx-player-stats {
+  flex-direction: row-reverse;
+}
+
+.xx-stone-pip {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.xx-stone-pip--black {
+  background: radial-gradient(circle at 32% 28%, #525968 0%, #181b22 52%, #050608 100%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.xx-stone-pip--white {
+  background: radial-gradient(circle at 32% 28%, #ffffff 0%, #e8edf5 58%, #b9c4d6 100%);
+  border: 1px solid rgba(15, 23, 42, 0.25);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.xx-turn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.12rem 0.5rem;
+  border-radius: var(--radius-full);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #161006;
+  background: linear-gradient(135deg, #faeaad, #e6c268);
+  box-shadow: 0 0 10px rgba(230, 194, 104, 0.55);
+}
+
+/* Modal */
+.xx-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: rgba(5, 9, 20, 0.74);
+  backdrop-filter: blur(8px);
+}
+
+.xx-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  max-height: min(88dvh, 760px);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(165deg, rgba(18, 30, 58, 0.96), rgba(9, 15, 32, 0.98));
+  border: 1.5px solid rgba(230, 194, 104, 0.6);
+  box-shadow: 0 24px 64px rgba(2, 5, 14, 0.85), 0 0 36px rgba(230, 194, 104, 0.2);
+  overflow: hidden;
+}
+
+.xx-modal-card--wide {
+  max-width: 680px;
+}
+
+.xx-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid rgba(230, 194, 104, 0.24);
+  background: linear-gradient(90deg, rgba(230, 194, 104, 0.1), transparent 70%);
+}
+
+.xx-modal-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-gold-bright);
+  letter-spacing: 0.05em;
+}
+
+.xx-modal-body {
+  padding: var(--space-5);
+  overflow-y: auto;
+  flex: 1;
+}
+
+.xx-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid rgba(230, 194, 104, 0.18);
+  background: rgba(6, 11, 24, 0.55);
+}
+
+/* Tooltip */
+.xx-tooltip-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.xx-tooltip-bubble {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-tooltip);
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-gold-bright);
+  background: rgba(9, 15, 32, 0.96);
+  border: 1px solid rgba(230, 194, 104, 0.55);
+  box-shadow: var(--shadow-md);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Toast Notifications */
+.xx-toast-stack {
+  position: fixed;
+  top: var(--space-4);
+  right: var(--space-4);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: min(360px, calc(100vw - 2rem));
+  pointer-events: none;
+}
+
+.xx-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(155deg, rgba(16, 27, 52, 0.95), rgba(9, 15, 31, 0.97));
+  border: 1px solid rgba(230, 194, 104, 0.5);
+  box-shadow: var(--shadow-md), 0 0 16px rgba(230, 194, 104, 0.18);
+  backdrop-filter: blur(12px);
+}
+
+.xx-toast--success {
+  border-color: rgba(100, 218, 184, 0.65);
+}
+
+.xx-toast--warning {
+  border-color: rgba(230, 194, 104, 0.8);
+}
+
+.xx-toast--error {
+  border-color: rgba(227, 101, 112, 0.75);
+}
+
+.xx-toast-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.xx-toast-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--color-gold-bright);
+  margin-bottom: 0.12rem;
+}
+
+.xx-toast-msg {
+  font-size: var(--text-xs);
+  color: var(--color-mist-silver);
+  line-height: 1.4;
+}
+
+/* Loading Screen */
+.xx-loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-loading);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  background: radial-gradient(circle at 50% 35%, rgba(25, 45, 88, 0.94) 0%, rgba(7, 13, 28, 0.98) 72%);
+  backdrop-filter: blur(14px);
+}
+
+.xx-loading-seal {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.xx-loading-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--color-gold-bright);
+  border-right-color: rgba(100, 218, 184, 0.7);
+  animation: xxSpinSlow 2.2s linear infinite;
+}
+
+.xx-loading-ring--inner {
+  inset: 12px;
+  border-top-color: rgba(137, 191, 255, 0.85);
+  border-left-color: var(--color-gold);
+  border-right-color: transparent;
+  animation-direction: reverse;
+  animation-duration: 3.1s;
+}
+
+.xx-loading-title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--color-gold-bright);
+  text-shadow: 0 0 24px rgba(230, 194, 104, 0.45);
+}
+
+.xx-loading-sub {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-style: italic;
+  color: var(--color-mist-silver);
+}
+
+@keyframes xxSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
