@@ -1,14 +1,9 @@
-import { cloneBoard, getOrthogonalNeighbors, parsePointKey, pointKey } from './board';
+import { cloneBoard, parsePointKey } from './board';
 import type { BoardGrid, GameConfig, Point, ScoreResult, StoneColor, TerritoryMap } from './types';
 
 /**
  * Computes Go territory and final score for both Chinese (Area) and Japanese (Territory) rules.
- *
- * - Dead stones marked during scoring review are removed from a working clone of the board
- *   before flood-filling territories, and counted as prisoners for Japanese scoring.
- * - Any empty connected region bordered exclusively by Black belongs to Black territory;
- *   bordered exclusively by White belongs to White territory;
- *   bordered by both (or neither on an empty board) is neutral (dame).
+ * Uses flat Uint8Array visited maps and an index-head integer queue for O(N^2) performance.
  */
 export function calculateScore(
   board: BoardGrid,
@@ -17,13 +12,14 @@ export function calculateScore(
   deadStoneKeys: ReadonlyArray<string> = []
 ): ScoreResult {
   const size = board.length;
+  const total = size * size;
   const workingBoard = cloneBoard(board);
 
   let blackDeadRemoved = 0;
   let whiteDeadRemoved = 0;
 
-  for (const key of deadStoneKeys) {
-    const pt = parsePointKey(key);
+  for (let i = 0; i < deadStoneKeys.length; i++) {
+    const pt = parsePointKey(deadStoneKeys[i]!);
     const cell = workingBoard[pt.row]?.[pt.col];
     if (cell === 'black') {
       blackDeadRemoved++;
@@ -38,60 +34,91 @@ export function calculateScore(
   let whiteStones = 0;
 
   for (let r = 0; r < size; r++) {
+    const row = workingBoard[r]!;
     for (let c = 0; c < size; c++) {
-      const cell = workingBoard[r]?.[c];
+      const cell = row[c];
       if (cell === 'black') blackStones++;
       else if (cell === 'white') whiteStones++;
     }
   }
 
-  const visited = new Set<string>();
+  const visited = new Uint8Array(total);
+  const queue = new Int32Array(total);
   const territory: TerritoryMap = {
     black: [],
     white: [],
     neutral: [],
   };
 
-  for (let r = 0; r < size; r++) {
-    for (let c = 0; c < size; c++) {
-      if (workingBoard[r]?.[c] !== null) continue;
-      const startKey = `${r},${c}`;
-      if (visited.has(startKey)) continue;
+  for (let startIdx = 0; startIdx < total; startIdx++) {
+    if (visited[startIdx]) continue;
+    const sr = (startIdx / size) | 0;
+    const sc = startIdx - sr * size;
+    if (workingBoard[sr]![sc] !== null) continue;
 
-      const region: Point[] = [];
-      const queue: Point[] = [{ row: r, col: c }];
-      visited.add(startKey);
+    visited[startIdx] = 1;
+    let head = 0;
+    let tail = 0;
+    queue[tail++] = startIdx;
 
-      let touchesBlack = false;
-      let touchesWhite = false;
+    const region: Point[] = [];
+    let touchesBlack = false;
+    let touchesWhite = false;
 
-      while (queue.length > 0) {
-        const curr = queue.shift()!;
-        region.push(curr);
+    while (head < tail) {
+      const idx = queue[head++]!;
+      const r = (idx / size) | 0;
+      const c = idx - r * size;
+      region.push({ row: r, col: c });
 
-        for (const n of getOrthogonalNeighbors(size, curr)) {
-          const nCell = workingBoard[n.row]?.[n.col] ?? null;
-          if (nCell === 'black') {
-            touchesBlack = true;
-          } else if (nCell === 'white') {
-            touchesWhite = true;
-          } else {
-            const nKey = pointKey(n);
-            if (!visited.has(nKey)) {
-              visited.add(nKey);
-              queue.push(n);
-            }
-          }
+      if (r > 0) {
+        const ni = idx - size;
+        const nc = workingBoard[r - 1]![c];
+        if (nc === 'black') touchesBlack = true;
+        else if (nc === 'white') touchesWhite = true;
+        else if (!visited[ni]) {
+          visited[ni] = 1;
+          queue[tail++] = ni;
         }
       }
-
-      if (touchesBlack && !touchesWhite) {
-        territory.black.push(...region);
-      } else if (touchesWhite && !touchesBlack) {
-        territory.white.push(...region);
-      } else {
-        territory.neutral.push(...region);
+      if (r + 1 < size) {
+        const ni = idx + size;
+        const nc = workingBoard[r + 1]![c];
+        if (nc === 'black') touchesBlack = true;
+        else if (nc === 'white') touchesWhite = true;
+        else if (!visited[ni]) {
+          visited[ni] = 1;
+          queue[tail++] = ni;
+        }
       }
+      if (c > 0) {
+        const ni = idx - 1;
+        const nc = workingBoard[r]![c - 1];
+        if (nc === 'black') touchesBlack = true;
+        else if (nc === 'white') touchesWhite = true;
+        else if (!visited[ni]) {
+          visited[ni] = 1;
+          queue[tail++] = ni;
+        }
+      }
+      if (c + 1 < size) {
+        const ni = idx + 1;
+        const nc = workingBoard[r]![c + 1];
+        if (nc === 'black') touchesBlack = true;
+        else if (nc === 'white') touchesWhite = true;
+        else if (!visited[ni]) {
+          visited[ni] = 1;
+          queue[tail++] = ni;
+        }
+      }
+    }
+
+    if (touchesBlack && !touchesWhite) {
+      for (let i = 0; i < region.length; i++) territory.black.push(region[i]!);
+    } else if (touchesWhite && !touchesBlack) {
+      for (let i = 0; i < region.length; i++) territory.white.push(region[i]!);
+    } else {
+      for (let i = 0; i < region.length; i++) territory.neutral.push(region[i]!);
     }
   }
 
@@ -103,11 +130,9 @@ export function calculateScore(
   let whiteTotal: number;
 
   if (config.ruleSet === 'chinese') {
-    // Chinese Area Scoring: live stones on board + surrounded territory
     blackTotal = blackStones + blackTerritory;
     whiteTotal = whiteStones + whiteTerritory + komi;
   } else {
-    // Japanese Territory Scoring: territory + opponent captures (in-game + dead stones removed)
     blackTotal = blackTerritory + captures.black + whiteDeadRemoved;
     whiteTotal = whiteTerritory + captures.white + blackDeadRemoved + komi;
   }
