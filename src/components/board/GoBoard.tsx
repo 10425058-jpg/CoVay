@@ -75,38 +75,49 @@ const BOARD_PALETTES: Record<
     bgStart: string;
     bgMid: string;
     bgEnd: string;
+    grain: string;
     line: string;
     hoshi: string;
-    mountain: string;
+    hoshiCenter: string;
     coord: string;
+    vignette: string;
   }
 > = {
+  // Default: Handcrafted Natural Warm Walnut / Aged Kaya Wood
   'celestial-parchment': {
-    bgStart: '#f6ebd5',
-    bgMid: '#ecdbbc',
-    bgEnd: '#dfc598',
-    line: '#6b5336',
-    hoshi: '#8d6528',
-    mountain: '#8a7a64',
-    coord: '#6f5534',
+    bgStart: '#dfbe89',
+    bgMid: '#cba269',
+    bgEnd: '#b0844c',
+    grain: '#6e4921',
+    line: '#2d1e10',
+    hoshi: '#24170b',
+    hoshiCenter: '#d8b56c',
+    coord: '#3d2915',
+    vignette: 'rgba(44, 26, 10, 0.24)',
   },
+  // Rich Dark Imperial Walnut
   'imperial-kaya': {
-    bgStart: '#e8c27a',
-    bgMid: '#d5a356',
-    bgEnd: '#ba8236',
-    line: '#452b11',
-    hoshi: '#3a220c',
-    mountain: '#6b4720',
-    coord: '#4a2e12',
+    bgStart: '#bd8f57',
+    bgMid: '#9f703d',
+    bgEnd: '#805529',
+    grain: '#42260d',
+    line: '#211408',
+    hoshi: '#1a0f05',
+    hoshiCenter: '#e6cc8a',
+    coord: '#2e1c0c',
+    vignette: 'rgba(28, 15, 5, 0.3)',
   },
+  // Polished Celadon Jade Sanctuary
   'jade-sanctuary': {
-    bgStart: '#e0f2eb',
-    bgMid: '#bdded2',
-    bgEnd: '#95c4b4',
-    line: '#255248',
-    hoshi: '#8c6926',
-    mountain: '#3c7265',
-    coord: '#204b41',
+    bgStart: '#d2e5de',
+    bgMid: '#b0cfc5',
+    bgEnd: '#8db2a6',
+    grain: '#3c6358',
+    line: '#1b3a33',
+    hoshi: '#17302a',
+    hoshiCenter: '#d8ba76',
+    coord: '#1f423a',
+    vignette: 'rgba(20, 44, 38, 0.22)',
   },
 };
 
@@ -116,38 +127,45 @@ const STONE_PALETTES: Record<
     black0: string;
     black1: string;
     black2: string;
+    blackRim: string;
     white0: string;
     white1: string;
     white2: string;
     whiteStroke: string;
   }
 > = {
+  // Default: Polished Obsidian & Warm Translucent White Jade
   'classic-yunzi': {
-    black0: '#58606e',
-    black1: '#1a1e26',
-    black2: '#050609',
-    white0: '#ffffff',
-    white1: '#efeae0',
-    white2: '#c9c1b2',
-    whiteStroke: 'rgba(110, 95, 75, 0.35)',
+    black0: '#494f5c',
+    black1: '#1a1d24',
+    black2: '#090a0e',
+    blackRim: 'rgba(198, 164, 92, 0.16)',
+    white0: '#fffef9',
+    white1: '#efe8d6',
+    white2: '#c9beaa',
+    whiteStroke: 'rgba(116, 98, 72, 0.42)',
   },
+  // Deep Spirit Jade & Cool Celadon White Jade
   'celestial-jade': {
-    black0: '#3c8577',
-    black1: '#103532',
-    black2: '#051416',
-    white0: '#ffffff',
-    white1: '#dff0ff',
-    white2: '#a4c2e3',
-    whiteStroke: 'rgba(56, 102, 148, 0.35)',
+    black0: '#35665d',
+    black1: '#142c2a',
+    black2: '#081314',
+    blackRim: 'rgba(118, 168, 153, 0.24)',
+    white0: '#fdfefe',
+    white1: '#e3eee9',
+    white2: '#b3c9c1',
+    whiteStroke: 'rgba(54, 88, 79, 0.38)',
   },
+  // Gilded Imperial Obsidian & Warm Ivory Pearl
   'obsidian-pearl': {
-    black0: '#78623d',
-    black1: '#1d191b',
-    black2: '#070609',
-    white0: '#fffef8',
-    white1: '#f5e8c8',
-    white2: '#d0ac6e',
-    whiteStroke: 'rgba(138, 100, 38, 0.38)',
+    black0: '#5c4e36',
+    black1: '#1c1817',
+    black2: '#0a0809',
+    blackRim: 'rgba(230, 204, 138, 0.24)',
+    white0: '#fffef6',
+    white1: '#f3e5c7',
+    white2: '#ccb080',
+    whiteStroke: 'rgba(128, 96, 44, 0.42)',
   },
 };
 
@@ -177,10 +195,10 @@ export function GoBoard({
   const [hoverPoint, setHoverPoint] = useState<Point | null>(null);
   const [pendingTouchPoint, setPendingTouchPoint] = useState<Point | null>(null);
 
-  const padding = showCoordinates ? 64 : 44;
+  const padding = showCoordinates ? 66 : 46;
   const gridSpan = VIEWBOX_SIZE - padding * 2;
   const step = gridSpan / (size - 1);
-  const stoneRadius = step * 0.465;
+  const stoneRadius = step * 0.468;
 
   const palette = BOARD_PALETTES[boardTheme];
   const stoneColors = STONE_PALETTES[stoneTheme];
@@ -261,28 +279,28 @@ export function GoBoard({
     <div className="xx-board-outer">
       <div className="xx-board-aura" aria-hidden="true" />
       <div className="xx-board-frame">
-        {/* Ornate Xianxia Gold Cloud Corners */}
+        {/* Carved Antique-Gold Corner Brackets */}
         {(['tl', 'tr', 'bl', 'br'] as const).map((corner) => (
           <svg
             key={corner}
             className={`xx-board-ornament xx-board-ornament--${corner}`}
-            viewBox="0 0 40 40"
+            viewBox="0 0 36 36"
             fill="none"
             aria-hidden="true"
           >
             <path
-              d="M4 34V12C4 7.5 7.5 4 12 4H34"
-              stroke="#faeaad"
-              strokeWidth="3.2"
-              strokeLinecap="round"
+              d="M4 30V10C4 6.7 6.7 4 10 4H30"
+              stroke="#e6cc8a"
+              strokeWidth="2.4"
+              strokeLinecap="square"
             />
             <path
-              d="M10 26V14C10 11.8 11.8 10 14 10H26"
-              stroke="#8c621b"
-              strokeWidth="2"
-              strokeLinecap="round"
+              d="M10 22V13C10 11.3 11.3 10 13 10H22"
+              stroke="#c6a45c"
+              strokeWidth="1.5"
+              opacity="0.85"
             />
-            <circle cx="11" cy="11" r="3.2" fill="#faeaad" stroke="#7f591c" strokeWidth="1.2" />
+            <rect x="8.5" y="8.5" width="3.5" height="3.5" fill="#f3e4bc" />
           </svg>
         ))}
 
@@ -297,83 +315,84 @@ export function GoBoard({
             onPointerDown={handlePointerDown}
           >
             <defs>
-              {/* Wood / Parchment surface gradient */}
-              <linearGradient id="boardSurfaceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              {/* Natural Handcrafted Wood / Jade Surface Gradient */}
+              <linearGradient id="boardSurfaceGrad" x1="12%" y1="4%" x2="88%" y2="96%">
                 <stop offset="0%" stopColor={palette.bgStart} />
                 <stop offset="52%" stopColor={palette.bgMid} />
                 <stop offset="100%" stopColor={palette.bgEnd} />
               </linearGradient>
 
-              {/* Soft vignette for ancient parchment depth */}
-              <radialGradient id="boardVignette" cx="50%" cy="50%" r="72%">
-                <stop offset="68%" stopColor="rgba(0,0,0,0)" />
-                <stop offset="100%" stopColor="rgba(70, 44, 16, 0.18)" />
+              {/* Soft satin studio lighting & edge bevel vignette */}
+              <radialGradient id="boardLighting" cx="32%" cy="24%" r="76%">
+                <stop offset="0%" stopColor="rgba(255, 248, 228, 0.16)" />
+                <stop offset="56%" stopColor="rgba(0, 0, 0, 0)" />
+                <stop offset="100%" stopColor={palette.vignette} />
               </radialGradient>
 
-              {/* Black & White Stone 3D Radial Gradients */}
-              <radialGradient id="blackStoneGrad" cx="32%" cy="28%" r="68%">
+              {/* Polished Obsidian Black Stone Gradient */}
+              <radialGradient id="blackStoneGrad" cx="34%" cy="28%" r="68%">
                 <stop offset="0%" stopColor={stoneColors.black0} />
-                <stop offset="48%" stopColor={stoneColors.black1} />
+                <stop offset="46%" stopColor={stoneColors.black1} />
                 <stop offset="100%" stopColor={stoneColors.black2} />
               </radialGradient>
 
-              <radialGradient id="whiteStoneGrad" cx="32%" cy="26%" r="72%">
+              {/* Translucent White Jade Stone Gradient */}
+              <radialGradient id="whiteStoneGrad" cx="34%" cy="26%" r="72%">
                 <stop offset="0%" stopColor={stoneColors.white0} />
-                <stop offset="62%" stopColor={stoneColors.white1} />
+                <stop offset="58%" stopColor={stoneColors.white1} />
                 <stop offset="100%" stopColor={stoneColors.white2} />
               </radialGradient>
 
-              <filter id="stoneDropShadow" x="-25%" y="-25%" width="160%" height="160%">
-                <feDropShadow dx="1.8" dy="3.2" stdDeviation="2.6" floodColor="#130d05" floodOpacity="0.46" />
+              {/* Soft Grounded Contact Shadow */}
+              <filter id="stoneDropShadow" x="-22%" y="-22%" width="152%" height="152%">
+                <feDropShadow
+                  dx="1.4"
+                  dy="2.8"
+                  stdDeviation="2.2"
+                  floodColor="#0c0804"
+                  floodOpacity="0.46"
+                />
               </filter>
             </defs>
 
-            {/* Surface Background */}
+            {/* Primary Wood / Jade Surface */}
             <rect width={VIEWBOX_SIZE} height={VIEWBOX_SIZE} fill="url(#boardSurfaceGrad)" />
 
-            {/* Subtle Fine Wood Grain Lines */}
-            <g opacity="0.08" stroke={palette.line} strokeWidth="1.2">
-              {Array.from({ length: 18 }, (_, i) => (
-                <path
-                  key={i}
-                  d={`M0 ${40 + i * 56} Q ${260 + (i % 3) * 140} ${24 + i * 56}, ${VIEWBOX_SIZE} ${44 + i * 56}`}
-                  fill="none"
-                />
-              ))}
+            {/* Subtle Organic Natural Wood Grain Streaks */}
+            <g opacity="0.11" stroke={palette.grain} fill="none" pointerEvents="none">
+              {Array.from({ length: 24 }, (_, i) => {
+                const y = 22 + i * 42;
+                const amp = (i % 4 - 1.5) * 9;
+                return (
+                  <path
+                    key={i}
+                    d={`M0 ${y} C 280 ${y + amp}, 680 ${y - amp}, ${VIEWBOX_SIZE} ${y + amp * 0.5}`}
+                    strokeWidth={i % 3 === 0 ? 1.9 : 1.05}
+                  />
+                );
+              })}
             </g>
 
-            {/* Delicate Chinese Ink-Wash Mountain Silhouette Watermark (matching reference mockup) */}
-            <g opacity="0.16" fill={palette.mountain} pointerEvents="none">
-              <path d="M0 1000 L0 790 Q95 730 185 815 Q260 880 355 835 Q430 800 500 885 Q585 955 690 830 Q780 715 885 750 Q945 770 1000 680 L1000 1000 Z" />
-              <path
-                d="M660 1000 Q750 820 835 645 Q900 520 960 590 L1000 645 L1000 1000 Z"
-                opacity="0.55"
-              />
-              <path
-                d="M0 1000 L0 855 Q70 775 155 860 Q220 925 320 905 L380 1000 Z"
-                opacity="0.65"
-              />
-            </g>
+            {/* Subtle Satin Studio Lighting & Vignette */}
+            <rect width={VIEWBOX_SIZE} height={VIEWBOX_SIZE} fill="url(#boardLighting)" />
 
-            <rect width={VIEWBOX_SIZE} height={VIEWBOX_SIZE} fill="url(#boardVignette)" />
-
-            {/* Board Grid Lines */}
+            {/* Crisp Board Grid Lines */}
             <g stroke={palette.line} strokeLinecap="square">
-              {/* Outer border slightly stronger */}
               <rect
                 x={padding}
                 y={padding}
                 width={gridSpan}
                 height={gridSpan}
                 fill="none"
-                strokeWidth={size === 19 ? 2.6 : 3.2}
+                strokeWidth={size === 19 ? 2.5 : 3.0}
+                opacity="0.92"
               />
               {gridIndices.map((i) => {
                 const pos = toCoord(i);
-                const strokeWidth = i === 0 || i === size - 1 ? 0 : size === 19 ? 1.55 : 2;
-                if (strokeWidth === 0) return null;
+                if (i === 0 || i === size - 1) return null;
+                const strokeWidth = size === 19 ? 1.45 : 1.85;
                 return (
-                  <g key={i}>
+                  <g key={i} opacity="0.86">
                     <line
                       x1={padding}
                       y1={pos}
@@ -393,16 +412,16 @@ export function GoBoard({
               })}
             </g>
 
-            {/* Coordinates */}
+            {/* Crisp Readable Board Coordinates (Clean Sans Font) */}
             {showCoordinates && (
               <g
                 fill={palette.coord}
-                fontFamily="var(--font-display)"
+                fontFamily="var(--font-sans)"
                 fontWeight="600"
-                fontSize={size === 19 ? 19 : 22}
+                fontSize={size === 19 ? 18 : 21}
                 textAnchor="middle"
                 dominantBaseline="central"
-                opacity="0.82"
+                opacity="0.85"
               >
                 {gridIndices.map((i) => {
                   const pos = toCoord(i);
@@ -428,19 +447,16 @@ export function GoBoard({
               </g>
             )}
 
-            {/* Star Points (Hoshi) — Diamond Celestial Stars */}
+            {/* Refined Traditional Star Points (Hoshi) with Delicate Brass Inlay */}
             <g>
               {starPoints.map((sp) => {
                 const cx = toCoord(sp.col);
                 const cy = toCoord(sp.row);
-                const r = size === 19 ? 6.5 : 8.2;
+                const r = size === 19 ? 5.6 : 7.0;
                 return (
                   <g key={`hoshi-${sp.row}-${sp.col}`}>
-                    <polygon
-                      points={`${cx},${cy - r} ${cx + r},${cy} ${cx},${cy + r} ${cx - r},${cy}`}
-                      fill={palette.hoshi}
-                    />
-                    <circle cx={cx} cy={cy} r={r * 0.28} fill="#faeaad" opacity="0.7" />
+                    <circle cx={cx} cy={cy} r={r} fill={palette.hoshi} />
+                    <circle cx={cx} cy={cy} r={r * 0.34} fill={palette.hoshiCenter} opacity="0.72" />
                   </g>
                 );
               })}
@@ -452,7 +468,7 @@ export function GoBoard({
                 {territory.black.map((pt) => {
                   const cx = toCoord(pt.col);
                   const cy = toCoord(pt.row);
-                  const s = stoneRadius * 0.48;
+                  const s = stoneRadius * 0.42;
                   return (
                     <rect
                       key={`tb-${pt.row}-${pt.col}`}
@@ -460,18 +476,18 @@ export function GoBoard({
                       y={cy - s}
                       width={s * 2}
                       height={s * 2}
-                      rx={3}
-                      fill="#0f172a"
-                      stroke="#e6c268"
+                      rx={2.5}
+                      fill="#12151c"
+                      stroke="#c6a45c"
                       strokeWidth="1.5"
-                      opacity="0.8"
+                      opacity="0.84"
                     />
                   );
                 })}
                 {territory.white.map((pt) => {
                   const cx = toCoord(pt.col);
                   const cy = toCoord(pt.row);
-                  const s = stoneRadius * 0.48;
+                  const s = stoneRadius * 0.42;
                   return (
                     <rect
                       key={`tw-${pt.row}-${pt.col}`}
@@ -479,11 +495,11 @@ export function GoBoard({
                       y={cy - s}
                       width={s * 2}
                       height={s * 2}
-                      rx={3}
-                      fill="#ffffff"
-                      stroke="#64748b"
+                      rx={2.5}
+                      fill="#f5efe0"
+                      stroke="#527c70"
                       strokeWidth="1.5"
-                      opacity="0.88"
+                      opacity="0.9"
                     />
                   );
                 })}
@@ -494,16 +510,15 @@ export function GoBoard({
             {highlightedLiberties && highlightedLiberties.length > 0 && (
               <g pointerEvents="none">
                 {highlightedLiberties.map((pt) => (
-                  <g key={`lib-${pt.row}-${pt.col}`}>
-                    <circle
-                      cx={toCoord(pt.col)}
-                      cy={toCoord(pt.row)}
-                      r={stoneRadius * 0.42}
-                      fill="rgba(56, 168, 139, 0.28)"
-                      stroke="#2b9d80"
-                      strokeWidth="3"
-                    />
-                  </g>
+                  <circle
+                    key={`lib-${pt.row}-${pt.col}`}
+                    cx={toCoord(pt.col)}
+                    cy={toCoord(pt.row)}
+                    r={stoneRadius * 0.4}
+                    fill="rgba(82, 124, 112, 0.34)"
+                    stroke="#2b5c50"
+                    strokeWidth="2.8"
+                  />
                 ))}
               </g>
             )}
@@ -511,51 +526,60 @@ export function GoBoard({
             {/* Ko Forbidden Marker */}
             {koPoint && board[koPoint.row]?.[koPoint.col] === null && (
               <rect
-                x={toCoord(koPoint.col) - stoneRadius * 0.36}
-                y={toCoord(koPoint.row) - stoneRadius * 0.36}
-                width={stoneRadius * 0.72}
-                height={stoneRadius * 0.72}
+                x={toCoord(koPoint.col) - stoneRadius * 0.34}
+                y={toCoord(koPoint.row) - stoneRadius * 0.34}
+                width={stoneRadius * 0.68}
+                height={stoneRadius * 0.68}
                 fill="none"
-                stroke="#c43e49"
+                stroke="#a8424a"
                 strokeWidth="3"
-                opacity="0.82"
+                opacity="0.88"
                 pointerEvents="none"
               />
             )}
 
-            {/* Hover / Pending Touch Placement Preview Ghost Stone */}
+            {/* Refined Hover / Touch Placement Preview */}
             {showGhost && activePreviewPoint && effectivePreviewColor && (
-              <circle
-                cx={toCoord(activePreviewPoint.col)}
-                cy={toCoord(activePreviewPoint.row)}
-                r={stoneRadius}
-                fill={
-                  effectivePreviewColor === 'black'
-                    ? 'url(#blackStoneGrad)'
-                    : 'url(#whiteStoneGrad)'
-                }
-                opacity="0.46"
-                stroke="#e6c268"
-                strokeWidth="2"
-                pointerEvents="none"
-              />
+              <g pointerEvents="none">
+                <circle
+                  cx={toCoord(activePreviewPoint.col)}
+                  cy={toCoord(activePreviewPoint.row)}
+                  r={stoneRadius * 1.04}
+                  fill="none"
+                  stroke="#e6cc8a"
+                  strokeWidth="2"
+                  strokeDasharray="5 4"
+                  opacity="0.85"
+                />
+                <circle
+                  cx={toCoord(activePreviewPoint.col)}
+                  cy={toCoord(activePreviewPoint.row)}
+                  r={stoneRadius}
+                  fill={
+                    effectivePreviewColor === 'black'
+                      ? 'url(#blackStoneGrad)'
+                      : 'url(#whiteStoneGrad)'
+                  }
+                  opacity="0.48"
+                />
+              </g>
             )}
 
-            {/* Capture Ripple Effects */}
+            {/* Subtle Capture Ripple Effects */}
             {captureEffects.map((fx) => (
               <circle
                 key={fx.id}
                 className="xx-capture-ripple"
                 cx={toCoord(fx.col)}
                 cy={toCoord(fx.row)}
-                r={stoneRadius * 0.85}
+                r={stoneRadius * 0.82}
                 fill="none"
-                stroke={fx.color === 'black' ? '#e6c268' : '#64dab8'}
-                strokeWidth="4"
+                stroke={fx.color === 'black' ? '#c6a45c' : '#527c70'}
+                strokeWidth="3.2"
               />
             ))}
 
-            {/* Placed Go Stones */}
+            {/* Placed Obsidian & White-Jade Go Stones */}
             <g>
               {board.map((rowArr, row) =>
                 rowArr.map((cell, col) => {
@@ -576,27 +600,40 @@ export function GoBoard({
                     <g
                       key={`stone-${row}-${col}-${cell}`}
                       className="xx-stone-appear"
-                      opacity={isDead ? 0.42 : 1}
+                      opacity={isDead ? 0.4 : 1}
                     >
                       <circle
                         cx={cx}
                         cy={cy}
                         r={stoneRadius}
                         fill={cell === 'black' ? 'url(#blackStoneGrad)' : 'url(#whiteStoneGrad)'}
-                        stroke={cell === 'white' ? stoneColors.whiteStroke : 'rgba(255,255,255,0.08)'}
-                        strokeWidth={cell === 'white' ? 1.4 : 0.8}
+                        stroke={cell === 'white' ? stoneColors.whiteStroke : stoneColors.blackRim}
+                        strokeWidth={cell === 'white' ? 1.35 : 0.9}
                         filter="url(#stoneDropShadow)"
                       />
 
-                      {/* Subtle Specular Glint */}
+                      {/* Subtle Translucent Inner Rim for White Jade */}
+                      {cell === 'white' && (
+                        <circle
+                          cx={cx}
+                          cy={cy}
+                          r={stoneRadius * 0.86}
+                          fill="none"
+                          stroke="rgba(255, 253, 245, 0.55)"
+                          strokeWidth="1.1"
+                          pointerEvents="none"
+                        />
+                      )}
+
+                      {/* Soft Natural Specular Reflection */}
                       <ellipse
-                        cx={cx - stoneRadius * 0.28}
-                        cy={cy - stoneRadius * 0.3}
-                        rx={stoneRadius * 0.22}
-                        ry={stoneRadius * 0.14}
+                        cx={cx - stoneRadius * 0.27}
+                        cy={cy - stoneRadius * 0.29}
+                        rx={stoneRadius * 0.21}
+                        ry={stoneRadius * 0.13}
                         fill="#ffffff"
-                        opacity={cell === 'black' ? 0.22 : 0.65}
-                        transform={`rotate(-28 ${cx - stoneRadius * 0.28} ${cy - stoneRadius * 0.3})`}
+                        opacity={cell === 'black' ? 0.2 : 0.58}
+                        transform={`rotate(-28 ${cx - stoneRadius * 0.27} ${cy - stoneRadius * 0.29})`}
                         pointerEvents="none"
                       />
 
@@ -607,21 +644,21 @@ export function GoBoard({
                           cy={cy}
                           r={stoneRadius * 0.94}
                           fill="none"
-                          stroke="#64dab8"
-                          strokeWidth="3.5"
+                          stroke="#76a899"
+                          strokeWidth="3.2"
                           pointerEvents="none"
                         />
                       )}
 
-                      {/* Latest Move Indicator */}
+                      {/* Refined Last-Move Indicator Ring */}
                       {isLast && !showMoveNumbers && (
                         <circle
                           cx={cx}
                           cy={cy}
-                          r={stoneRadius * 0.44}
+                          r={stoneRadius * 0.42}
                           fill="none"
-                          stroke={cell === 'black' ? '#faeaad' : '#b83c47'}
-                          strokeWidth={size === 19 ? 3.2 : 4}
+                          stroke={cell === 'black' ? '#e6cc8a' : '#a8424a'}
+                          strokeWidth={size === 19 ? 2.8 : 3.6}
                           pointerEvents="none"
                         />
                       )}
@@ -635,15 +672,15 @@ export function GoBoard({
                           dominantBaseline="central"
                           fontFamily="var(--font-sans)"
                           fontWeight="700"
-                          fontSize={stoneRadius * (moveNum >= 100 ? 0.72 : 0.88)}
+                          fontSize={stoneRadius * (moveNum >= 100 ? 0.72 : 0.86)}
                           fill={
                             isLast
                               ? cell === 'black'
-                                ? '#faeaad'
-                                : '#b83c47'
+                                ? '#e6cc8a'
+                                : '#a8424a'
                               : cell === 'black'
-                              ? '#f4f7fd'
-                              : '#111827'
+                              ? '#f1e8d2'
+                              : '#17191e'
                           }
                           pointerEvents="none"
                         >
@@ -651,20 +688,25 @@ export function GoBoard({
                         </text>
                       )}
 
-                      {/* Dead Stone X Marker during Scoring */}
+                      {/* Dead Stone Marker during Scoring Review */}
                       {isDead && (
-                        <g stroke="#e0525e" strokeWidth="3.8" strokeLinecap="round" pointerEvents="none">
+                        <g
+                          stroke="#c84c56"
+                          strokeWidth="3.4"
+                          strokeLinecap="round"
+                          pointerEvents="none"
+                        >
                           <line
-                            x1={cx - stoneRadius * 0.45}
-                            y1={cy - stoneRadius * 0.45}
-                            x2={cx + stoneRadius * 0.45}
-                            y2={cy + stoneRadius * 0.45}
+                            x1={cx - stoneRadius * 0.42}
+                            y1={cy - stoneRadius * 0.42}
+                            x2={cx + stoneRadius * 0.42}
+                            y2={cy + stoneRadius * 0.42}
                           />
                           <line
-                            x1={cx + stoneRadius * 0.45}
-                            y1={cy - stoneRadius * 0.45}
-                            x2={cx - stoneRadius * 0.45}
-                            y2={cy + stoneRadius * 0.45}
+                            x1={cx + stoneRadius * 0.42}
+                            y1={cy - stoneRadius * 0.42}
+                            x2={cx - stoneRadius * 0.42}
+                            y2={cy + stoneRadius * 0.42}
                           />
                         </g>
                       )}
